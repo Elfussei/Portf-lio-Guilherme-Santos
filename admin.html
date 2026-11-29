@@ -3,225 +3,1426 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Administrativo - Portfólio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Painel Administrativo - Gestão de Projetos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #111827;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-400: #9ca3af;
+            --gray-600: #4b5563;
+        }
+        * { box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
-            color: #111827;
+            background-color: #f8fafc;
+            color: var(--dark);
             margin: 0;
-            padding: 2rem;
+            padding: 2.5rem 1.5rem;
+            line-height: 1.5;
         }
         .container {
-            max-width: 800px;
+            max-width: 1000px;
             margin: 0 auto;
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
-        h1 { margin-top: 0; color: #8b5cf6; }
-        .form-group { margin-bottom: 1.5rem; }
-        label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-family: inherit;
-        }
-        textarea { resize: vertical; height: 100px; }
-        button {
-            background-color: #8b5cf6;
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            font-weight: 600;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        button:hover { background-color: #7c3aed; }
-        .project-list { margin-top: 2rem; border-top: 2px solid #e5e7eb; padding-top: 2rem; }
-        .project-item {
+        .header-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem;
-            background: #f9fafb;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            border: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.25rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--gray-200);
         }
-        .delete-btn {
-            background-color: #ef4444;
-        }
-        .delete-btn:hover { background-color: #dc2626; }
         .nav-back {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-back:hover {
+            color: var(--primary);
+        }
+        
+        /* Abas Administrativas */
+        .admin-tabs {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            background: #e2e8f0;
+            padding: 0.4rem;
+            border-radius: 14px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 0.85rem 1.25rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--gray-600);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .tab-btn.active {
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .tab-btn:hover:not(.active) {
+            color: var(--dark);
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .tab-badge {
+            background: var(--gray-200);
+            color: var(--dark);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .tab-btn.active .tab-badge {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .panel-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--gray-200);
+        }
+        h1, h2, h3 { margin-top: 0; }
+        .project-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.25rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
             margin-bottom: 1rem;
-            color: #4b5563;
+            background: #fff;
+            transition: all 0.2s;
+        }
+        .project-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.08);
+        }
+        .project-item.unpublished {
+            background: #fdf2f2;
+            border-color: #fca5a5;
+        }
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .project-info h4 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.15rem;
+            color: var(--dark);
+        }
+        .project-category {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .project-badge-draft {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+        .project-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
             text-decoration: none;
         }
-        .nav-back:hover { text-decoration: underline; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: var(--gray-100); color: var(--dark); }
+        .btn-secondary:hover { background: var(--gray-200); }
+        .btn-danger { background: #fee2e2; color: var(--danger); }
+        .btn-danger:hover { background: #fecaca; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+        .form-full {
+            grid-column: span 2;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        input[type="text"], input[type="url"], textarea, select {
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            margin-top: 0.5rem;
+        }
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        .img-preview {
+            max-width: 160px;
+            max-height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+            margin-top: 0.5rem;
+            display: block;
+        }
+        .export-box {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 2px dashed #86efac;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+        .export-box h3 { color: #166534; margin-bottom: 0.5rem; }
+        .export-box p { color: #15803d; max-width: 600px; margin: 0 auto 1.5rem auto; font-size: 0.95rem; }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="/" class="nav-back">← Voltar ao Portfólio</a>
-        <h1>Adicionar Novo Projeto</h1>
-        <form id="projectForm">
-            <div class="form-group">
-                <label>Título do Projeto</label>
-                <input type="text" id="pTitle" placeholder="Ex: Plataforma E-commerce" required>
+        <!-- Header Bar -->
+        <div class="header-bar">
+            <div>
+                <a href="/" class="nav-back">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Voltar ao Portfólio
+                </a>
             </div>
-            <div class="form-group">
-                <label>Subtítulo / Tag</label>
-                <input type="text" id="pSubtitle" placeholder="Ex: Solução Web" required>
+            <div style="font-size: 0.9rem; font-weight: 600; color: var(--gray-600);">
+                Painel Administrativo Guilherme Santos
             </div>
-            <div class="form-group">
-                <label>Descrição Curta</label>
-                <textarea id="pDesc" placeholder="Descreva o projeto brevemente..." required></textarea>
-            </div>
-            <div class="form-group">
-                <label>Métrica 1 (Ex: 100%)</label>
-                <input type="text" id="pStat1Value" placeholder="Valor (Ex: 100%)">
-                <input type="text" id="pStat1Label" placeholder="Rótulo (Ex: Responsivo)" style="margin-top: 0.5rem;">
-            </div>
-            <button type="submit">Guardar Projeto</button>
-        </form>
-
-        <div class="project-list">
-            <h2>Projetos Salvos Localmente</h2>
-            <div id="projectsContainer"></div>
         </div>
-        <div class="export-section" style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e5e7eb; text-align: center;">
-            <h2 style="color: #10b981; margin-bottom: 1rem;">Publicar Alterações (Exportar)</h2>
-            <p style="color: #4b5563; margin-bottom: 1.5rem; font-size: 0.95rem;">Todas as imagens e projetos adicionados estão guardados temporariamente no teu navegador. Clica no botão abaixo para gerar o teu ficheiro definitivo e enviar para o GitHub/Vercel.</p>
-            <button id="exportBtn" onclick="exportHTML()" style="background-color: #10b981; font-size: 1.1rem; padding: 1rem 2rem;">📥 Exportar Código Final (index.html)</button>
+
+        
+
+        <!-- ========================================== -->
+        <!-- ABA 4: COMPETÊNCIAS, FORMAÇÃO & IDIOMAS   -->
+        <!-- ========================================== -->
+        <div id="tabSkillsContent" class="tab-content">
+            <!-- Formação & Certificações -->
+            <div class="panel-card">
+                <h2>Formação Académica &amp; Certificações</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Regista cursos, certificações técnicas ou formação académica. Esta secção só é exibida no portfólio público após existirem itens confirmados.
+                </p>
+                <div id="educationContainer" style="margin-bottom: 1.5rem;">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <h3>Adicionar Formação / Certificação</h3>
+                <form id="educationForm" onsubmit="handleEducationSubmit(event)">
+                    <input type="hidden" id="editEducationId" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tipo de Formação *</label>
+                            <select id="edType" required>
+                                <option value="Certificação Técnica">Certificação Técnica</option>
+                                <option value="Curso Profissional">Curso Profissional</option>
+                                <option value="Formação Académica">Formação Académica</option>
+                                <option value="Workshop / Especialização">Workshop / Especialização</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Curso / Certificação *</label>
+                            <input type="text" id="edTitle" required placeholder="Ex: Fullstack Web Development / AWS Cloud Practitioner">
+                        </div>
+                        <div class="form-group">
+                            <label>Instituição de Ensino *</label>
+                            <input type="text" id="edInstitution" required placeholder="Ex: Instituto Politécnico / Plataforma de Ensino">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Conclusão / Ano</label>
+                            <input type="text" id="edDate" placeholder="Ex: 2024">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Link de Validação / Credencial (Opcional)</label>
+                            <input type="url" id="edLink" placeholder="https://exemplo.com/credencial">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+                        <button type="submit" class="btn btn-primary">Guardar Formação</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetEducationForm()">Limpar / Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Seletor de Abas -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" id="tabBtnWeb" onclick="switchTab('web')">
+                Desenvolvimento Web <span class="tab-badge" id="webCountBadge">0</span>
+            </button>
+            <button class="tab-btn" id="tabBtn3D" onclick="switchTab('3d')">
+                Fabricação Digital &amp; 3D <span class="tab-badge" id="threeDCountBadge">0</span>
+            </button>
+            <button class="tab-btn" id="tabBtnExp" onclick="switchTab('exp')">
+                Experiência &amp; Workshops
+            </button>
+            <button class="tab-btn" id="tabBtnSkills" onclick="switchTab('skills')">
+                Competências &amp; Formação
+            </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 1: DESENVOLVIMENTO WEB                 -->
+        <!-- ========================================== -->
+        <div id="tabWebContent" class="tab-content active">
+            <!-- Lista de Projetos Web Existentes -->
+            <div class="panel-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2>Projetos de Desenvolvimento Web</h2>
+                        <p style="color: var(--gray-600); margin: 0; font-size: 0.9rem;">
+                            Projetos dinâmicos inseridos na secção "Desenvolvimento Web". Reordena, edita ou controla a visibilidade pública.
+                        </p>
+                    </div>
+                </div>
+                <div id="webProjectsContainer">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Formulário de Adição/Edição Web -->
+            <div class="panel-card">
+                <h3 id="webFormTitle">Adicionar Novo Projeto Web</h3>
+                <form id="webProjectForm" onsubmit="handleWebFormSubmit(event)">
+                    <input type="hidden" id="webEditProjectId" value="">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nome do Projeto (PT) *</label>
+                            <input type="text" id="webTitle" required placeholder="Ex: Maurício Gourmet">
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Projeto (EN) - Opcional</label>
+                            <input type="text" id="webTitleEn" placeholder="Ex: Maurício Gourmet">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Subtítulo / Categoria (PT) *</label>
+                            <input type="text" id="webSubtitle" required placeholder="Ex: E-commerce & Delivery">
+                        </div>
+                        <div class="form-group">
+                            <label>Subtítulo / Categoria (EN) - Opcional</label>
+                            <input type="text" id="webSubtitleEn" placeholder="Ex: E-commerce & Delivery">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>Descrição do Projeto (PT) *</label>
+                            <textarea id="webDesc" rows="3" required placeholder="Descreve os objetivos, desafios e soluções desenvolvidas..."></textarea>
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Descrição do Projeto (EN) - Opcional</label>
+                            <textarea id="webDescEn" rows="3" placeholder="Describe the project objectives, challenges and solutions..."></textarea>
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>O meu papel / Participação (PT)</label>
+                            <input type="text" id="webRole" placeholder="Ex: Idealização, arquitetura full-stack, design e integração de pagamentos">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>Destaques / Funcionalidades Chave (uma por linha)</label>
+                            <textarea id="webFeatures" rows="3" placeholder="Gestão de pedidos em tempo real&#10;Integração com pagamentos MB WAY&#10;Painel administrativo"></textarea>
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>Tags / Tecnologias (separadas por vírgula)</label>
+                            <input type="text" id="webTags" placeholder="React, Node.js, TypeScript, PostgreSQL">
+                        </div>
+
+                        <div class="form-group">
+                            <label>URL do Projeto / Demo</label>
+                            <input type="url" id="webUrl" placeholder="https://exemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Texto do Botão</label>
+                            <input type="text" id="webBtnText" placeholder="Ver Projeto Online">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Imagem Desktop (URL ou upload local)</label>
+                            <input type="text" id="webLaptopImg" placeholder="URL da imagem desktop">
+                            <input type="file" id="webLaptopImgFile" accept="image/*" style="margin-top: 0.25rem;">
+                            <img id="webLaptopPreview" class="img-preview" style="display: none;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Imagem Mobile (URL ou upload local)</label>
+                            <input type="text" id="webPhoneImg" placeholder="URL da imagem mobile">
+                            <input type="file" id="webPhoneImgFile" accept="image/*" style="margin-top: 0.25rem;">
+                            <img id="webPhonePreview" class="img-preview" style="display: none;">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="webPublished" checked>
+                                <span>Publicado e visível no portfólio (se desmarcado, fica como rascunho/confidencial e NUNCA é exportado para o website público)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="submit" class="btn btn-primary" id="webSaveBtn">Guardar Projeto Web</button>
+                        <button type="button" class="btn btn-secondary" id="webCancelBtn" onclick="resetWebForm()" style="display: none;">Cancelar Edição</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        
+
+        <!-- ========================================== -->
+        <!-- ABA 4: COMPETÊNCIAS, FORMAÇÃO & IDIOMAS   -->
+        <!-- ========================================== -->
+        <div id="tabSkillsContent" class="tab-content">
+            <!-- Formação & Certificações -->
+            <div class="panel-card">
+                <h2>Formação Académica &amp; Certificações</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Regista cursos, certificações técnicas ou formação académica. Esta secção só é exibida no portfólio público após existirem itens confirmados.
+                </p>
+                <div id="educationContainer" style="margin-bottom: 1.5rem;">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <h3>Adicionar Formação / Certificação</h3>
+                <form id="educationForm" onsubmit="handleEducationSubmit(event)">
+                    <input type="hidden" id="editEducationId" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tipo de Formação *</label>
+                            <select id="edType" required>
+                                <option value="Certificação Técnica">Certificação Técnica</option>
+                                <option value="Curso Profissional">Curso Profissional</option>
+                                <option value="Formação Académica">Formação Académica</option>
+                                <option value="Workshop / Especialização">Workshop / Especialização</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Curso / Certificação *</label>
+                            <input type="text" id="edTitle" required placeholder="Ex: Fullstack Web Development / AWS Cloud Practitioner">
+                        </div>
+                        <div class="form-group">
+                            <label>Instituição de Ensino *</label>
+                            <input type="text" id="edInstitution" required placeholder="Ex: Instituto Politécnico / Plataforma de Ensino">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Conclusão / Ano</label>
+                            <input type="text" id="edDate" placeholder="Ex: 2024">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Link de Validação / Credencial (Opcional)</label>
+                            <input type="url" id="edLink" placeholder="https://exemplo.com/credencial">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+                        <button type="submit" class="btn btn-primary">Guardar Formação</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetEducationForm()">Limpar / Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 2: FABRICAÇÃO DIGITAL & 3D             -->
+        <!-- ========================================== -->
+        <div id="tab3DContent" class="tab-content">
+            <!-- Lista de Projetos 3D Existentes -->
+            <div class="panel-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2>Projetos de Fabricação Digital &amp; 3D</h2>
+                        <p style="color: var(--gray-600); margin: 0; font-size: 0.9rem;">
+                            Projetos dinâmicos inseridos na secção "Fabricação Digital". Reordena, edita materiais, autoria e imagens de produtos físicos.
+                        </p>
+                    </div>
+                </div>
+                <div id="threeDProjectsContainer">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Formulário de Adição/Edição 3D -->
+            <div class="panel-card">
+                <h3 id="threeDFormTitle">Adicionar Novo Projeto de Fabricação Digital</h3>
+                <form id="threeDProjectForm" onsubmit="handleThreeDFormSubmit(event)">
+                    <input type="hidden" id="threeDEditProjectId" value="">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nome do Projeto / Cliente (PT) *</label>
+                            <input type="text" id="threeDTitle" required placeholder="Ex: Raquel Ribeiro">
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Projeto / Cliente (EN) - Opcional</label>
+                            <input type="text" id="threeDTitleEn" placeholder="Ex: Raquel Ribeiro">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Categoria (PT) *</label>
+                            <input type="text" id="threeDCategory" required placeholder="Ex: EXPOSITOR &amp; FIDELIZAÇÃO">
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria (EN) - Opcional</label>
+                            <input type="text" id="threeDCategoryEn" placeholder="Ex: DISPLAY &amp; LOYALTY">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>Descrição Curta do Produto (PT) *</label>
+                            <textarea id="threeDDesc" rows="3" required placeholder="Descreve o produto físico, a sua funcionalidade comercial e o acabamento..."></textarea>
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Descrição Curta do Produto (EN) - Opcional</label>
+                            <textarea id="threeDDescEn" rows="3" placeholder="Describe the physical product, its commercial purpose and finishing..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Materiais Utilizados</label>
+                            <input type="text" id="threeDMaterials" placeholder="Ex: PLA premium multicor, acrílico">
+                        </div>
+                        <div class="form-group">
+                            <label>Tecnologias Utilizadas (NFC apenas se confirmado)</label>
+                            <input type="text" id="threeDTech" placeholder="Ex: Modelação CAD, Impressão 3D FDM">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Participação do Guilherme</label>
+                            <input type="text" id="threeDRole" placeholder="Ex: Modelação 3D, fatiamento e pós-produção">
+                        </div>
+                        <div class="form-group">
+                            <label>Autoria do Modelo 3D</label>
+                            <input type="text" id="threeDAuthorship" placeholder="Ex: Guilherme Santos / Saga Future">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>Fotografia Principal do Produto *</label>
+                            <input type="text" id="threeDPhoto" placeholder="URL da fotografia (ex: /3d-raquel-ribeiro.jpg)">
+                            <input type="file" id="threeDPhotoFile" accept="image/*" style="margin-top: 0.25rem;">
+                            <img id="threeDPhotoPreview" class="img-preview" style="display: none;">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="threeDPublished" checked>
+                                <span>Publicado e visível no portfólio (se desmarcado, fica como rascunho/confidencial e NUNCA é exportado para o website público)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="submit" class="btn btn-primary" id="threeDSaveBtn">Guardar Projeto 3D</button>
+                        <button type="button" class="btn btn-secondary" id="threeDCancelBtn" onclick="resetThreeDForm()" style="display: none;">Cancelar Edição</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        
+
+        <!-- ========================================== -->
+        <!-- ABA 4: COMPETÊNCIAS, FORMAÇÃO & IDIOMAS   -->
+        <!-- ========================================== -->
+        <div id="tabSkillsContent" class="tab-content">
+            <!-- Formação & Certificações -->
+            <div class="panel-card">
+                <h2>Formação Académica &amp; Certificações</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Regista cursos, certificações técnicas ou formação académica. Esta secção só é exibida no portfólio público após existirem itens confirmados.
+                </p>
+                <div id="educationContainer" style="margin-bottom: 1.5rem;">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <h3>Adicionar Formação / Certificação</h3>
+                <form id="educationForm" onsubmit="handleEducationSubmit(event)">
+                    <input type="hidden" id="editEducationId" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tipo de Formação *</label>
+                            <select id="edType" required>
+                                <option value="Certificação Técnica">Certificação Técnica</option>
+                                <option value="Curso Profissional">Curso Profissional</option>
+                                <option value="Formação Académica">Formação Académica</option>
+                                <option value="Workshop / Especialização">Workshop / Especialização</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Curso / Certificação *</label>
+                            <input type="text" id="edTitle" required placeholder="Ex: Fullstack Web Development / AWS Cloud Practitioner">
+                        </div>
+                        <div class="form-group">
+                            <label>Instituição de Ensino *</label>
+                            <input type="text" id="edInstitution" required placeholder="Ex: Instituto Politécnico / Plataforma de Ensino">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Conclusão / Ano</label>
+                            <input type="text" id="edDate" placeholder="Ex: 2024">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Link de Validação / Credencial (Opcional)</label>
+                            <input type="url" id="edLink" placeholder="https://exemplo.com/credencial">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+                        <button type="submit" class="btn btn-primary">Guardar Formação</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetEducationForm()">Limpar / Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 3: EXPERIÊNCIA PROFISSIONAL & WORKSHOPS-->
+        <!-- ========================================== -->
+        <div id="tabExpContent" class="tab-content">
+            <!-- FabLab Coimbra -->
+            <div class="panel-card">
+                <h2>Experiência: FabLab Coimbra</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Configura o cargo, datas, descrição e logótipo oficial do FabLab Coimbra. Campos em branco permanecem ocultos no portfólio.
+                </p>
+                <form id="fablabExpForm" onsubmit="handleFablabSave(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Cargo / Função (PT) *</label>
+                            <input type="text" id="expFablabRole" required value="Profissional de tecnologia">
+                        </div>
+                        <div class="form-group">
+                            <label>Cargo / Função (EN) - Opcional</label>
+                            <input type="text" id="expFablabRoleEn" value="Technology Professional">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Data de Início / Período (Opcional - oculto se vazio)</label>
+                            <input type="text" id="expFablabDate" placeholder="Ex: 2023 - Presente">
+                        </div>
+                        <div class="form-group">
+                            <label>Logótipo Oficial URL / Imagem (Opcional)</label>
+                            <input type="text" id="expFablabLogo" placeholder="URL ou upload do logótipo">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>Descrição das Funções (PT)</label>
+                            <textarea id="expFablabDesc" rows="2">Atuação num ambiente de fabricação digital, experimentação tecnológica e desenvolvimento de projetos.</textarea>
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Descrição das Funções (EN) - Opcional</label>
+                            <textarea id="expFablabDescEn" rows="2">Working in a digital fabrication environment, tech experimentation, and project development.</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1.25rem;">Guardar FabLab Coimbra</button>
+                </form>
+            </div>
+
+            <!-- Saga Future -->
+            <div class="panel-card">
+                <h2>Experiência: Saga Future</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Configura a função, data de fundação e link oficial da Saga Future.
+                </p>
+                <form id="sagaExpForm" onsubmit="handleSagaSave(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Função (PT) *</label>
+                            <input type="text" id="expSagaRole" required value="Fundador &amp; Tech Developer">
+                        </div>
+                        <div class="form-group">
+                            <label>Função (EN) - Opcional</label>
+                            <input type="text" id="expSagaRoleEn" value="Founder &amp; Tech Developer">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Data de Fundação (Opcional - oculto se vazio)</label>
+                            <input type="text" id="expSagaDate" placeholder="Ex: Fundada em 2024">
+                        </div>
+                        <div class="form-group">
+                            <label>Link Oficial</label>
+                            <input type="url" id="expSagaUrl" value="https://sagafuture.com">
+                        </div>
+
+                        <div class="form-group form-full">
+                            <label>Descrição (PT)</label>
+                            <textarea id="expSagaDesc" rows="2">Criação e desenvolvimento de produtos tecnológicos próprios e soluções personalizadas para empresas.</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1.25rem;">Guardar Saga Future</button>
+                </form>
+            </div>
+
+            <!-- Workshops & Partilha de Conhecimento -->
+            <div class="panel-card">
+                <h2>Workshops &amp; Partilha de Conhecimento</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Adiciona formações, palestras e sessões práticas ministradas pelo Guilherme. Esta secção só é exibida no portfólio se houver workshops cadastrados.
+                </p>
+                <div id="workshopsContainer" style="margin-bottom: 1.5rem;">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <h3>Adicionar Workshop / Evento</h3>
+                <form id="workshopForm" onsubmit="handleWorkshopSubmit(event)">
+                    <input type="hidden" id="editWorkshopId" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nome oficial do evento *</label>
+                            <input type="text" id="wsTitle" required placeholder="Ex: Workshop de Impressão 3D & Fabricação Digital">
+                        </div>
+                        <div class="form-group">
+                            <label>Organização *</label>
+                            <input type="text" id="wsOrg" required placeholder="Ex: Novotecna / FabLab Coimbra">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de realização *</label>
+                            <input type="text" id="wsDate" required placeholder="Ex: Outubro 2024">
+                        </div>
+                        <div class="form-group">
+                            <label>Participação profissional</label>
+                            <input type="text" id="wsRole" placeholder="Ex: Formador e condução técnica da sessão prática">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Descrição</label>
+                            <textarea id="wsDesc" rows="3" placeholder="Sessão de capacitação prática com introdução à tecnologia de impressão 3D..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Ligação para a publicação oficial</label>
+                            <input type="url" id="wsLink" placeholder="https://exemplo.com/evento-oficial">
+                        </div>
+                        <div class="form-group">
+                            <label>Fotografias adicionais (URLs ou caminhos)</label>
+                            <input type="text" id="wsPhotos" placeholder="/exp-workshop-1.jpg, /exp-workshop-2.jpg">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+                        <button type="submit" class="btn btn-primary">Guardar Workshop</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetWorkshopForm()">Limpar / Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        
+
+        
+        <!-- ========================================== -->
+        <!-- ABA 4: COMPETÊNCIAS, FORMAÇÃO & IDIOMAS   -->
+        <!-- ========================================== -->
+        <div id="tabSkillsContent" class="tab-content">
+            <!-- Formação & Certificações -->
+            <div class="panel-card">
+                <h2>Formação Académica &amp; Certificações</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Regista cursos, certificações técnicas ou formação académica. Esta secção só é exibida no portfólio público após existirem itens confirmados.
+                </p>
+                <div id="educationContainer" style="margin-bottom: 1.5rem;">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <h3>Adicionar Formação / Certificação</h3>
+                <form id="educationForm" onsubmit="handleEducationSubmit(event)">
+                    <input type="hidden" id="editEducationId" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tipo de Formação *</label>
+                            <select id="edType" required>
+                                <option value="Certificação Técnica">Certificação Técnica</option>
+                                <option value="Curso Profissional">Curso Profissional</option>
+                                <option value="Formação Académica">Formação Académica</option>
+                                <option value="Workshop / Especialização">Workshop / Especialização</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Curso / Certificação *</label>
+                            <input type="text" id="edTitle" required placeholder="Ex: Fullstack Web Development / AWS Cloud Practitioner">
+                        </div>
+                        <div class="form-group">
+                            <label>Instituição de Ensino *</label>
+                            <input type="text" id="edInstitution" required placeholder="Ex: Instituto Politécnico / Plataforma de Ensino">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Conclusão / Ano</label>
+                            <input type="text" id="edDate" placeholder="Ex: 2024">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Link de Validação / Credencial (Opcional)</label>
+                            <input type="url" id="edLink" placeholder="https://exemplo.com/credencial">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+                        <button type="submit" class="btn btn-primary">Guardar Formação</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetEducationForm()">Limpar / Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 4: COMPETÊNCIAS, FORMAÇÃO & IDIOMAS   -->
+        <!-- ========================================== -->
+        <div id="tabSkillsContent" class="tab-content">
+            <!-- Formação & Certificações -->
+            <div class="panel-card">
+                <h2>Formação Académica &amp; Certificações</h2>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Regista cursos, certificações técnicas ou formação académica. Esta secção só é exibida no portfólio público após existirem itens confirmados.
+                </p>
+                <div id="educationContainer" style="margin-bottom: 1.5rem;">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <h3>Adicionar Formação / Certificação</h3>
+                <form id="educationForm" onsubmit="handleEducationSubmit(event)">
+                    <input type="hidden" id="editEducationId" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tipo de Formação *</label>
+                            <select id="edType" required>
+                                <option value="Certificação Técnica">Certificação Técnica</option>
+                                <option value="Curso Profissional">Curso Profissional</option>
+                                <option value="Formação Académica">Formação Académica</option>
+                                <option value="Workshop / Especialização">Workshop / Especialização</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Curso / Certificação *</label>
+                            <input type="text" id="edTitle" required placeholder="Ex: Fullstack Web Development / AWS Cloud Practitioner">
+                        </div>
+                        <div class="form-group">
+                            <label>Instituição de Ensino *</label>
+                            <input type="text" id="edInstitution" required placeholder="Ex: Instituto Politécnico / Plataforma de Ensino">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Conclusão / Ano</label>
+                            <input type="text" id="edDate" placeholder="Ex: 2024">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Link de Validação / Credencial (Opcional)</label>
+                            <input type="url" id="edLink" placeholder="https://exemplo.com/credencial">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+                        <button type="submit" class="btn btn-primary">Guardar Formação</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetEducationForm()">Limpar / Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Caixa de Exportação Global e Segura -->
+        <div class="export-box">
+            <h3>Exportação Definitiva do Portfólio</h3>
+            <p>
+                Guarda e compila todos os projetos publicados de <strong>Desenvolvimento Web</strong> e <strong>Fabricação Digital</strong> diretamente no ficheiro <code>index.html</code>. Projetos confidenciais e rascunhos são estritamente omitidos por segurança.
+            </p>
+            <button id="exportBtn" onclick="exportHTML()" class="btn btn-success" style="font-size: 1.05rem; padding: 1rem 2rem;">
+                Guardar &amp; Exportar HTML Definitivo
+            </button>
         </div>
     </div>
 
+    <!-- Scripts de Gestão e Exportação -->
     <script>
-        const form = document.getElementById('projectForm');
-        const container = document.getElementById('projectsContainer');
+        // --- 1. CONTROLO DE ABAS ---
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-        function loadProjects() {
-            const projects = JSON.parse(localStorage.getItem('custom_projects') || '[]');
+            if (tab === 'web') {
+                document.getElementById('tabBtnWeb').classList.add('active');
+                document.getElementById('tabWebContent').classList.add('active');
+            } else {
+                document.getElementById('tabBtn3D').classList.add('active');
+                document.getElementById('tab3DContent').classList.add('active');
+            }
+        }
+
+        // --- 2. GESTÃO DE PROJETOS WEB ---
+        function getWebProjects() {
+            return JSON.parse(localStorage.getItem('custom_projects') || '[]');
+        }
+        function saveWebProjects(projects) {
+            localStorage.setItem('custom_projects', JSON.stringify(projects));
+            loadWebProjects();
+        }
+
+        function loadWebProjects() {
+            const projects = getWebProjects();
+            const container = document.getElementById('webProjectsContainer');
+            const badge = document.getElementById('webCountBadge');
+            badge.innerText = projects.length;
             container.innerHTML = '';
-            
+
             if (projects.length === 0) {
-                container.innerHTML = '<p style="color: #6b7280;">Nenhum projeto adicionado ainda.</p>';
+                container.innerHTML = '<p style="color: #6b7280; text-align: center; padding: 2rem 0;">Nenhum projeto web dinâmico adicionado ainda.</p>';
                 return;
             }
 
             projects.forEach((p, index) => {
-                const div = document.createElement('div');
-                div.className = 'project-item';
-                div.innerHTML = `
-                    <div>
-                        <strong style="display:block;font-size:1.1rem;">${p.title}</strong>
-                        <span style="color:#6b7280;font-size:0.9rem;">${p.subtitle}</span>
+                const isDraft = p.published === false;
+                const item = document.createElement('div');
+                item.className = 'project-item' + (isDraft ? ' unpublished' : '');
+                item.innerHTML = `
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="project-category">${p.subtitle || 'Solução Web'}</span>
+                            <h4>${p.title} ${isDraft ? '<span class="project-badge-draft">Rascunho / Oculto</span>' : ''}</h4>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: #4b5563;">${p.desc.substring(0, 120)}...</p>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="moveWebProject(${index}, -1)" title="Mover para cima" ${index === 0 ? 'disabled' : ''}>▲</button>
+                            <button class="btn btn-secondary btn-sm" onclick="moveWebProject(${index}, 1)" title="Mover para baixo" ${index === projects.length - 1 ? 'disabled' : ''}>▼</button>
+                            <button class="btn btn-secondary btn-sm" onclick="toggleWebPublish(${index})">${isDraft ? 'Publicar' : 'Ocultar'}</button>
+                            <button class="btn btn-primary btn-sm" onclick="editWebProject('${p.id}')">Editar</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteWebProject('${p.id}')">Eliminar</button>
+                        </div>
                     </div>
-                    <button class="delete-btn" onclick="deleteProject(${index})">Eliminar</button>
                 `;
-                container.appendChild(div);
+                container.appendChild(item);
             });
         }
 
-        form.addEventListener('submit', (e) => {
+        function moveWebProject(index, step) {
+            const projects = getWebProjects();
+            const target = index + step;
+            if (target < 0 || target >= projects.length) return;
+            const temp = projects[index];
+            projects[index] = projects[target];
+            projects[target] = temp;
+            saveWebProjects(projects);
+        }
+
+        function toggleWebPublish(index) {
+            const projects = getWebProjects();
+            projects[index].published = (projects[index].published === false);
+            saveWebProjects(projects);
+        }
+
+        function editWebProject(id) {
+            const projects = getWebProjects();
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('webEditProjectId').value = p.id;
+            document.getElementById('webTitle').value = p.title || '';
+            document.getElementById('webTitleEn').value = p.titleEn || '';
+            document.getElementById('webSubtitle').value = p.subtitle || '';
+            document.getElementById('webSubtitleEn').value = p.subtitleEn || '';
+            document.getElementById('webDesc').value = p.desc || '';
+            document.getElementById('webDescEn').value = p.descEn || '';
+            document.getElementById('webRole').value = p.role || '';
+            document.getElementById('webFeatures').value = (p.features || []).join('\n');
+            document.getElementById('webTags').value = (p.tags || []).join(', ');
+            document.getElementById('webUrl').value = p.url || '';
+            document.getElementById('webBtnText').value = p.btnText || '';
+            document.getElementById('webLaptopImg').value = p.laptopImg || '';
+            document.getElementById('webPhoneImg').value = p.phoneImg || '';
+            document.getElementById('webPublished').checked = (p.published !== false);
+
+            document.getElementById('webFormTitle').innerText = 'Editar Projeto Web';
+            document.getElementById('webSaveBtn').innerText = 'Atualizar Projeto Web';
+            document.getElementById('webCancelBtn').style.display = 'inline-flex';
+            document.getElementById('webProjectForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetWebForm() {
+            document.getElementById('webProjectForm').reset();
+            document.getElementById('webEditProjectId').value = '';
+            document.getElementById('webFormTitle').innerText = 'Adicionar Novo Projeto Web';
+            document.getElementById('webSaveBtn').innerText = 'Guardar Projeto Web';
+            document.getElementById('webCancelBtn').style.display = 'none';
+        }
+
+        function deleteWebProject(id) {
+            if (!confirm('Tens a certeza que desejas eliminar este projeto web?')) return;
+            let projects = getWebProjects();
+            projects = projects.filter(p => p.id !== id);
+            saveWebProjects(projects);
+            resetWebForm();
+        }
+
+        async function handleWebFormSubmit(e) {
             e.preventDefault();
-            const project = {
-                id: Date.now().toString(),
-                title: document.getElementById('pTitle').value,
-                subtitle: document.getElementById('pSubtitle').value,
-                desc: document.getElementById('pDesc').value,
-                stat1Value: document.getElementById('pStat1Value').value,
-                stat1Label: document.getElementById('pStat1Label').value,
+            const projects = getWebProjects();
+            const editId = document.getElementById('webEditProjectId').value;
+
+            const features = document.getElementById('webFeatures').value.split('\n').map(s => s.trim()).filter(Boolean);
+            const tags = document.getElementById('webTags').value.split(',').map(s => s.trim()).filter(Boolean);
+
+            const projectData = {
+                id: editId || 'web-' + Date.now(),
+                title: document.getElementById('webTitle').value.trim(),
+                titleEn: document.getElementById('webTitleEn').value.trim(),
+                subtitle: document.getElementById('webSubtitle').value.trim(),
+                subtitleEn: document.getElementById('webSubtitleEn').value.trim(),
+                desc: document.getElementById('webDesc').value.trim(),
+                descEn: document.getElementById('webDescEn').value.trim(),
+                role: document.getElementById('webRole').value.trim(),
+                features: features,
+                tags: tags,
+                url: document.getElementById('webUrl').value.trim(),
+                btnText: document.getElementById('webBtnText').value.trim(),
+                laptopImg: document.getElementById('webLaptopImg').value.trim(),
+                phoneImg: document.getElementById('webPhoneImg').value.trim(),
+                published: document.getElementById('webPublished').checked
             };
 
-            const projects = JSON.parse(localStorage.getItem('custom_projects') || '[]');
-            projects.push(project);
-            localStorage.setItem('custom_projects', JSON.stringify(projects));
-            
-            form.reset();
-            loadProjects();
-            alert('Projeto adicionado com sucesso! Volte ao portfólio para ver.');
-        });
-
-        window.deleteProject = function(index) {
-            if(confirm('Tem a certeza que quer eliminar este projeto?')) {
-                const projects = JSON.parse(localStorage.getItem('custom_projects') || '[]');
-                projects.splice(index, 1);
-                localStorage.setItem('custom_projects', JSON.stringify(projects));
-                loadProjects();
+            if (editId) {
+                const idx = projects.findIndex(p => p.id === editId);
+                if (idx !== -1) projects[idx] = projectData;
+            } else {
+                projects.push(projectData);
             }
+
+            saveWebProjects(projects);
+            resetWebForm();
+            alert('Projeto Web guardado com sucesso!');
         }
 
-        function generateExportId(el, docCtx) {
-            const classStr = el.className.replace(/\s+/g, '-');
-            const allSimilar = docCtx.querySelectorAll(`.${classStr.split('-')[0]}`);
-            let index = 0;
-            allSimilar.forEach((similar, i) => {
-                if (similar === el) index = i;
+        // --- 3. GESTÃO DE PROJETOS DE FABRICAÇÃO DIGITAL (3D) ---
+        function get3DProjects() {
+            return JSON.parse(localStorage.getItem('custom_3d_projects') || '[]');
+        }
+        function save3DProjects(projects) {
+            localStorage.setItem('custom_3d_projects', JSON.stringify(projects));
+            load3DProjects();
+        }
+
+        function load3DProjects() {
+            const projects = get3DProjects();
+            const container = document.getElementById('threeDProjectsContainer');
+            const badge = document.getElementById('threeDCountBadge');
+            badge.innerText = projects.length;
+            container.innerHTML = '';
+
+            if (projects.length === 0) {
+                container.innerHTML = '<p style="color: #6b7280; text-align: center; padding: 2rem 0;">Nenhum projeto 3D dinâmico adicionado ainda. Os 4 produtos oficiais base são exibidos no portfólio.</p>';
+                return;
+            }
+
+            projects.forEach((p, index) => {
+                const isDraft = p.published === false;
+                const item = document.createElement('div');
+                item.className = 'project-item' + (isDraft ? ' unpublished' : '');
+                item.innerHTML = `
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="project-category">${p.category || 'PRODUTO PERSONALIZADO'}</span>
+                            <h4>${p.title} ${isDraft ? '<span class="project-badge-draft">Rascunho / Oculto</span>' : ''}</h4>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: #4b5563;">${p.desc.substring(0, 120)}...</p>
+                            <div style="font-size: 0.8rem; color: #6b7280; margin-top: 0.35rem;">
+                                ${p.materials ? '<strong>Materiais:</strong> ' + p.materials + ' | ' : ''}
+                                ${p.tech ? '<strong>Tecnologias:</strong> ' + p.tech : ''}
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="move3DProject(${index}, -1)" title="Mover para cima" ${index === 0 ? 'disabled' : ''}>▲</button>
+                            <button class="btn btn-secondary btn-sm" onclick="move3DProject(${index}, 1)" title="Mover para baixo" ${index === projects.length - 1 ? 'disabled' : ''}>▼</button>
+                            <button class="btn btn-secondary btn-sm" onclick="toggle3DPublish(${index})">${isDraft ? 'Publicar' : 'Ocultar'}</button>
+                            <button class="btn btn-primary btn-sm" onclick="edit3DProject('${p.id}')">Editar</button>
+                            <button class="btn btn-danger btn-sm" onclick="delete3DProject('${p.id}')">Eliminar</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
             });
-            return `${classStr}-${index}`;
         }
 
-        async function exportHTML() {
-            try {
-                const btn = document.getElementById('exportBtn');
-                btn.innerText = 'A gerar código...';
-                btn.disabled = true;
+        function move3DProject(index, step) {
+            const projects = get3DProjects();
+            const target = index + step;
+            if (target < 0 || target >= projects.length) return;
+            const temp = projects[index];
+            projects[index] = projects[target];
+            projects[target] = temp;
+            save3DProjects(projects);
+        }
 
-                // Vai buscar o HTML original limpo
-                const response = await fetch('/index.html');
-                const htmlText = await response.text();
+        function toggle3DPublish(index) {
+            const projects = get3DProjects();
+            projects[index].published = (projects[index].published === false);
+            save3DProjects(projects);
+        }
+
+        function edit3DProject(id) {
+            const projects = get3DProjects();
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('threeDEditProjectId').value = p.id;
+            document.getElementById('threeDTitle').value = p.title || '';
+            document.getElementById('threeDTitleEn').value = p.titleEn || '';
+            document.getElementById('threeDCategory').value = p.category || '';
+            document.getElementById('threeDCategoryEn').value = p.categoryEn || '';
+            document.getElementById('threeDDesc').value = p.desc || '';
+            document.getElementById('threeDDescEn').value = p.descEn || '';
+            document.getElementById('threeDMaterials').value = p.materials || '';
+            document.getElementById('threeDTech').value = p.tech || '';
+            document.getElementById('threeDRole').value = p.role || '';
+            document.getElementById('threeDAuthorship').value = p.authorship || '';
+            document.getElementById('threeDPhoto').value = p.photo || '';
+            document.getElementById('threeDPublished').checked = (p.published !== false);
+
+            document.getElementById('threeDFormTitle').innerText = 'Editar Projeto de Fabricação Digital';
+            document.getElementById('threeDSaveBtn').innerText = 'Atualizar Projeto 3D';
+            document.getElementById('threeDCancelBtn').style.display = 'inline-flex';
+            document.getElementById('threeDProjectForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetThreeDForm() {
+            document.getElementById('threeDProjectForm').reset();
+            document.getElementById('threeDEditProjectId').value = '';
+            document.getElementById('threeDFormTitle').innerText = 'Adicionar Novo Projeto de Fabricação Digital';
+            document.getElementById('threeDSaveBtn').innerText = 'Guardar Projeto 3D';
+            document.getElementById('threeDCancelBtn').style.display = 'none';
+        }
+
+        function delete3DProject(id) {
+            if (!confirm('Tens a certeza que desejas eliminar este projeto 3D?')) return;
+            let projects = get3DProjects();
+            projects = projects.filter(p => p.id !== id);
+            save3DProjects(projects);
+            resetThreeDForm();
+        }
+
+        async function handleThreeDFormSubmit(e) {
+            e.preventDefault();
+            const projects = get3DProjects();
+            const editId = document.getElementById('threeDEditProjectId').value;
+
+            const projectData = {
+                id: editId || '3d-' + Date.now(),
+                title: document.getElementById('threeDTitle').value.trim(),
+                titleEn: document.getElementById('threeDTitleEn').value.trim(),
+                category: document.getElementById('threeDCategory').value.trim(),
+                categoryEn: document.getElementById('threeDCategoryEn').value.trim(),
+                desc: document.getElementById('threeDDesc').value.trim(),
+                descEn: document.getElementById('threeDDescEn').value.trim(),
+                materials: document.getElementById('threeDMaterials').value.trim(),
+                tech: document.getElementById('threeDTech').value.trim(),
+                role: document.getElementById('threeDRole').value.trim(),
+                authorship: document.getElementById('threeDAuthorship').value.trim(),
+                photo: document.getElementById('threeDPhoto').value.trim(),
+                published: document.getElementById('threeDPublished').checked
+            };
+
+            if (editId) {
+                const idx = projects.findIndex(p => p.id === editId);
+                if (idx !== -1) projects[idx] = projectData;
+            } else {
+                projects.push(projectData);
+            }
+
+            save3DProjects(projects);
+            resetThreeDForm();
+            alert('Projeto de Fabricação Digital guardado com sucesso!');
+        }
+
+        // --- 4. UPLOADS LOCAIS DE IMAGEM (BASE64) ---
+        function setupImageUpload(fileInputId, textInputId, previewId) {
+            const fileInput = document.getElementById(fileInputId);
+            const textInput = document.getElementById(textInputId);
+            const preview = document.getElementById(previewId);
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    textInput.value = evt.target.result;
+                    preview.src = evt.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        setupImageUpload('webLaptopImgFile', 'webLaptopImg', 'webLaptopPreview');
+        setupImageUpload('webPhoneImgFile', 'webPhoneImg', 'webPhonePreview');
+        setupImageUpload('threeDPhotoFile', 'threeDPhoto', 'threeDPhotoPreview');
+
+        // --- 5. EXPORTAÇÃO HTML DEFINITIVA E SEGURA ---
+        async function exportHTML() {
+            const btn = document.getElementById('exportBtn');
+            btn.innerText = 'A processar exportação...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/index.html?t=' + Date.now());
+                const htmlText = await res.text();
                 
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(htmlText, 'text/html');
 
-                // 1. Injetar Projetos
-                const customProjects = JSON.parse(localStorage.getItem('custom_projects') || '[]');
-                if (customProjects.length > 0) {
-                    let dynamicHTML = '';
-                    customProjects.forEach((p, i) => {
-                        const isEven = i % 2 === 0;
-                        dynamicHTML += `
-                        <section class="project-section" style="margin-top: 4rem;">
-                            <div class="project-header">
-                                <h1 class="project-title dyn-stagger">${p.title.replace(' ', '<br>')}</h1>
-                            </div>
-                            <div class="project-content" style="${!isEven ? 'flex-direction: row-reverse;' : ''}">
-                                <div class="project-info bg-purple text-white stagger-in dyn-stagger">
-                                    <h3 class="project-info-title">${p.subtitle}</h3>
-                                    <p class="project-info-desc">${p.desc}</p>
-                                    ${p.stat1Value ? `
-                                    <div class="project-stats">
-                                        <div class="stat">
-                                            <h4>${p.stat1Value}</h4>
-                                            <span>${p.stat1Label}</span>
-                                        </div>
-                                    </div>
-                                    ` : ''}
+                // Limpar scripts injetados pelo Vite em desenvolvimento
+                const scripts = doc.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const src = script.getAttribute('src');
+                    if (src && (src.includes('@vite') || src.includes('react-refresh'))) {
+                        script.remove();
+                    }
+                });
+
+                // 1. Injetar Projetos Web - APENAS PUBLICADOS (Confidenciais/rascunhos filtrados)
+                const allWebProjects = getWebProjects();
+                const publicWebProjects = allWebProjects.filter(p => p.published !== false);
+                
+                let dynamicWebHTML = '';
+                publicWebProjects.forEach((p) => {
+                    const featuresHtml = (p.features && p.features.length)
+                        ? p.features.map(f => `
+                            <div class="webdev-feature-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>${f}</span>
+                            </div>`).join('')
+                        : '';
+
+                    const tagsHtml = (p.tags && p.tags.length)
+                        ? p.tags.map(t => `<span class="webdev-tag-pill">${t}</span>`).join('')
+                        : '';
+
+                    const roleHtml = p.role ? `
+                        <div class="webdev-card-role" style="font-size: 0.9rem; color: #6b7280; margin-bottom: 1.25rem;">
+                            <strong style="color: #374151;" data-i18n-pt="Papel:" data-i18n-en="Role:">Papel:</strong> ${p.role}
+                        </div>` : '';
+
+                    const actionHtml = p.url ? `
+                        <div class="webdev-card-action">
+                            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary webdev-action-btn">
+                                <span ${p.btnTextEn ? `data-i18n-pt="${p.btnText || 'Ver Projeto'}" data-i18n-en="${p.btnTextEn}"` : ''}>${p.btnText || 'Ver Projeto'}</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>` : '';
+
+                    const laptopImg = p.laptopImg || 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop';
+                    const phoneImg = p.phoneImg || 'https://images.unsplash.com/photo-1601598851547-4302969d0614?q=80&w=1964&auto=format&fit=crop';
+
+                    dynamicWebHTML += `
+                        <div class="webdev-project-card dyn-stagger">
+                            <div class="webdev-card-content">
+                                <div class="webdev-card-meta">
+                                    <span class="webdev-card-category" ${p.subtitleEn ? `data-i18n-pt="${p.subtitle}" data-i18n-en="${p.subtitleEn}"` : ''}>${p.subtitle || 'Solução Web'}</span>
                                 </div>
-                                <div class="project-visual stagger-in dyn-stagger">
-                                    <div class="laptop-mockup editable-image" data-img-id="dyn-laptop-${p.id}" id="dyn-laptop-${p.id}" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop'); cursor: pointer;" title="Clique para alterar a imagem"></div>
-                                    <div class="phone-mockup-small editable-image" data-img-id="dyn-phone-${p.id}" id="dyn-phone-${p.id}" style="background-image: url('https://images.unsplash.com/photo-1601598851547-4302969d0614?q=80&w=1964&auto=format&fit=crop'); cursor: pointer;" title="Clique para alterar a imagem"></div>
+                                <h4 class="webdev-card-title" ${p.titleEn ? `data-i18n-pt="${p.title}" data-i18n-en="${p.titleEn}"` : ''}>${p.title}</h4>
+                                <p class="webdev-card-desc" ${p.descEn ? `data-i18n-pt="${p.desc}" data-i18n-en="${p.descEn}"` : ''}>${p.desc}</p>
+                                ${roleHtml}
+                                ${featuresHtml ? `<div class="webdev-card-features">${featuresHtml}</div>` : ''}
+                                ${tagsHtml ? `<div class="webdev-card-tags">${tagsHtml}</div>` : ''}
+                                ${actionHtml}
+                            </div>
+
+                            <div class="webdev-card-visual">
+                                <div class="webdev-mockup-wrapper webdev-mockup-mauriccio">
+                                    <div class="laptop-mockup editable-image webdev-laptop" data-img-id="dyn-laptop-${p.id}" id="dyn-laptop-${p.id}" style="background-image: url('${laptopImg}'); cursor: pointer;" title="Clique para alterar a imagem"></div>
+                                    <div class="phone-mockup-small editable-image webdev-phone" data-img-id="dyn-phone-${p.id}" id="dyn-phone-${p.id}" style="background-image: url('${phoneImg}'); cursor: pointer;" title="Clique para alterar a imagem"></div>
                                 </div>
                             </div>
-                        </section>
-                        `;
-                    });
-                    const dynamicContainer = doc.getElementById('dynamic-projects-container');
-                    if (dynamicContainer) {
-                        dynamicContainer.innerHTML = dynamicHTML;
+                        </div>
+                    `;
+                });
+
+                const dynamicWebContainer = doc.getElementById('dynamic-projects-container');
+                if (dynamicWebContainer) {
+                    dynamicWebContainer.innerHTML = dynamicWebHTML;
+                }
+
+                // 2. Injetar Projetos 3D - APENAS PUBLICADOS (Confidenciais/rascunhos filtrados)
+                const all3DProjects = get3DProjects();
+                const public3DProjects = all3DProjects.filter(p => p.published !== false);
+
+                let dynamic3DHTML = '';
+                public3DProjects.forEach((p) => {
+                    const photoUrl = p.photo || '/3d-raquel-ribeiro.jpg';
+                    const materialsHtml = p.materials ? `<li class="fabdig-spec-item"><span class="fabdig-spec-label" data-i18n-pt="Materiais" data-i18n-en="Materials">Materiais</span><span class="fabdig-spec-val">${p.materials}</span></li>` : '';
+                    const techHtml = p.tech ? `<li class="fabdig-spec-item"><span class="fabdig-spec-label" data-i18n-pt="Tecnologias" data-i18n-en="Technologies">Tecnologias</span><span class="fabdig-spec-val"><span class="fabdig-tech-tag">${p.tech}</span></span></li>` : '';
+                    const roleHtml = p.role ? `<li class="fabdig-spec-item"><span class="fabdig-spec-label" data-i18n-pt="Participação" data-i18n-en="Role">Participação</span><span class="fabdig-spec-val">${p.role}</span></li>` : '';
+                    const authHtml = p.authorship ? `<li class="fabdig-spec-item"><span class="fabdig-spec-label" data-i18n-pt="Autoria 3D" data-i18n-en="3D Authorship">Autoria 3D</span><span class="fabdig-spec-val">${p.authorship}</span></li>` : '';
+
+                    dynamic3DHTML += `
+                        <div class="fabdig-project-card dyn-3d-stagger">
+                            <div class="fabdig-photo-wrap" tabindex="0" role="button" aria-label="Ampliar fotografia do projeto ${p.title}">
+                                <img src="${photoUrl}" alt="${p.title}" class="fabdig-photo editable-image" id="dyn-3d-${p.id}" />
+                                <div class="fabdig-zoom-badge">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                                    <span data-i18n-pt="Ampliar" data-i18n-en="Zoom">Ampliar</span>
+                                </div>
+                            </div>
+                            <div class="fabdig-card-content">
+                                <span class="fabdig-card-category" ${p.categoryEn ? `data-i18n-pt="${p.category}" data-i18n-en="${p.categoryEn}"` : ''}>${p.category || 'PRODUTO PERSONALIZADO'}</span>
+                                <h4 class="fabdig-card-name" ${p.titleEn ? `data-i18n-pt="${p.title}" data-i18n-en="${p.titleEn}"` : ''}>${p.title}</h4>
+                                <p class="fabdig-card-desc" ${p.descEn ? `data-i18n-pt="${p.desc}" data-i18n-en="${p.descEn}"` : ''}>${p.desc || ''}</p>
+                                <ul class="fabdig-specs-list">
+                                    ${materialsHtml}
+                                    ${techHtml}
+                                    ${roleHtml}
+                                    ${authHtml}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const dynamic3DContainer = doc.getElementById('dynamic-3d-projects-container');
+                if (dynamic3DContainer) {
+                    dynamic3DContainer.innerHTML = dynamic3DHTML;
+                }
+
+                // 2.1 Injetar Configurações de Experiência Profissional
+                const expData = getExpData();
+                if (expData.fablabRole) {
+                    const rEl = doc.getElementById('fablab-role');
+                    if (rEl) rEl.textContent = expData.fablabRole;
+                }
+                if (expData.fablabDate) {
+                    const dEl = doc.getElementById('fablab-date');
+                    const dTxt = doc.getElementById('fablab-date-text');
+                    if (dEl && dTxt) {
+                        dTxt.textContent = expData.fablabDate;
+                        dEl.style.display = 'flex';
+                    }
+                }
+                if (expData.sagaDate) {
+                    const sEl = doc.getElementById('sagafuture-date');
+                    const sTxt = doc.getElementById('sagafuture-date-text');
+                    if (sEl && sTxt) {
+                        sTxt.textContent = expData.sagaDate;
+                        sEl.style.display = 'flex';
                     }
                 }
 
-                // 2. Injetar Links Editados
+                // Injetar Workshops se existirem
+                const allWorkshops = getWorkshops();
+                const wsDyn = doc.getElementById('dynamic-workshops-container');
+                if (wsDyn) {
+                    if (allWorkshops.length > 0) {
+                        wsDyn.innerHTML = allWorkshops.map(w => `
+                            <div class="workshop-card" style="margin-top: 2rem;">
+                                ${w.photo ? `
+                                <div class="workshop-media">
+                                    <img src="${w.photo}" alt="${w.title}" class="workshop-img" />
+                                </div>` : ''}
+                                <div class="workshop-content" style="${!w.photo ? 'grid-column: span 2;' : ''}">
+                                    <div class="workshop-meta">
+                                        <span class="workshop-tag">${w.org}</span>
+                                        <span class="workshop-badge-presencial">${w.date}</span>
+                                    </div>
+                                    <h4 class="workshop-card-title">${w.title}</h4>
+                                    ${w.desc ? `<p class="workshop-card-desc">${w.desc}</p>` : ''}
+                                    ${w.role ? `<div class="workshop-role-box"><span class="workshop-role-label">Participação:</span> <span class="workshop-role-val">${w.role}</span></div>` : ''}
+                                    ${w.link ? `
+                                    <div class="workshop-link-box">
+                                        <a href="${w.link}" target="_blank" rel="noopener noreferrer" class="workshop-official-link">
+                                            <span>Ver publicação oficial</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                        </a>
+                                    </div>` : ''}
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        wsDyn.innerHTML = '';
+                    }
+                }
+
+                // Injetar Formação & Certificações se existirem
+                const allEdu = getEducation();
+                const formacaoSub = doc.getElementById('formacao-subsection');
+                const formacaoGrid = doc.getElementById('formacao-grid-container');
+                if (formacaoSub && formacaoGrid) {
+                    if (allEdu.length > 0) {
+                        formacaoSub.style.display = 'block';
+                        formacaoGrid.innerHTML = allEdu.map(ed => `
+                          <div class="formacao-card">
+                              <div style="font-size: 0.75rem; font-weight: 700; color: #9333ea; text-transform: uppercase; margin-bottom: 0.35rem;">${ed.type || 'Certificação'} • ${ed.date || ''}</div>
+                              <h4 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin: 0 0 0.35rem 0;">${ed.title}</h4>
+                              <div style="font-size: 0.9rem; color: #4b5563; margin-bottom: 0.5rem;">${ed.institution || ''}</div>
+                              ${ed.link ? `<a href="${ed.link}" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: #9333ea; font-weight: 600; text-decoration: none;">Ver credencial / certificado →</a>` : ''}
+                          </div>
+                        `).join('');
+                    } else {
+                        formacaoSub.style.display = 'none';
+                    }
+                }
+
+                // 3. Injetar Links e Textos salvos
                 const savedLinks = JSON.parse(localStorage.getItem('savedLinks') || '{}');
                 Object.keys(savedLinks).forEach(id => {
                     const el = doc.getElementById(id);
@@ -231,14 +1432,10 @@
                     }
                 });
 
-                // 3. Injetar Imagens (Base64)
-                const editableImages = doc.querySelectorAll('.avatar, .phone-mockup, .phone-mockup-small, .laptop-mockup, .footer-photo, .floating-graphic, .phone-mockup-large, .phone-mockup-comp, .editable-image');
-                
+                // 4. Injetar Imagens editadas localmente
+                const editableImages = doc.querySelectorAll('.editable-image, .avatar, .hero-photo, .footer-photo');
                 editableImages.forEach((el) => {
-                    let elId = el.getAttribute('id');
-                    if (!elId) {
-                        elId = generateExportId(el, doc);
-                    }
+                    let elId = el.getAttribute('data-img-id') || el.getAttribute('id');
                     const savedImg = localStorage.getItem(`img_${elId}`);
                     if (savedImg) {
                         if (el.tagName.toLowerCase() === 'img') {
@@ -249,9 +1446,10 @@
                     }
                 });
 
-                // Preparar e forçar o download
-                const finalHTML = "<!DOCTYPE html>\\n" + doc.documentElement.outerHTML;
-                const blob = new Blob([finalHTML], { type: 'text/html' });
+                const finalHTML = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+
+                // Download do ficheiro
+                const blob = new Blob([finalHTML], { type: 'text/html;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
@@ -260,17 +1458,294 @@
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                
-                btn.innerText = '📥 Exportar Código Final (index.html)';
-                btn.disabled = false;
-                alert('Sucesso! Um novo ficheiro index.html foi descarregado.\\n\\nAgora basta substituíres o index.html original por este na tua pasta do VS Code e fazer o git push!');
+
+                btn.innerText = 'HTML Exportado com Sucesso!';
+                setTimeout(() => {
+                    btn.innerText = 'Guardar & Exportar HTML Definitivo';
+                    btn.disabled = false;
+                }, 3000);
             } catch (err) {
                 console.error(err);
-                alert('Ocorreu um erro ao exportar o ficheiro HTML.');
+                alert('Erro ao exportar HTML: ' + err.message);
+                btn.innerText = 'Erro na Exportação';
+                btn.disabled = false;
             }
         }
 
-        loadProjects();
+        // Inicialização
+        
+        // --- 6. GESTÃO DE EXPERIÊNCIA E WORKSHOPS ---
+        function getExpData() {
+            return JSON.parse(localStorage.getItem('custom_experience') || '{}');
+        }
+        function saveExpData(data) {
+            localStorage.setItem('custom_experience', JSON.stringify(data));
+        }
+
+        function getWorkshops() {
+            return JSON.parse(localStorage.getItem('custom_workshops') || '[]');
+        }
+        function saveWorkshops(workshops) {
+            localStorage.setItem('custom_workshops', JSON.stringify(workshops));
+            loadWorkshops();
+        }
+
+        function loadExpForms() {
+            const exp = getExpData();
+            if (exp.fablabRole) document.getElementById('expFablabRole').value = exp.fablabRole;
+            if (exp.fablabRoleEn) document.getElementById('expFablabRoleEn').value = exp.fablabRoleEn;
+            if (exp.fablabDate) document.getElementById('expFablabDate').value = exp.fablabDate;
+            if (exp.fablabLogo) document.getElementById('expFablabLogo').value = exp.fablabLogo;
+            if (exp.fablabDesc) document.getElementById('expFablabDesc').value = exp.fablabDesc;
+            if (exp.fablabDescEn) document.getElementById('expFablabDescEn').value = exp.fablabDescEn;
+
+            if (exp.sagaRole) document.getElementById('expSagaRole').value = exp.sagaRole;
+            if (exp.sagaRoleEn) document.getElementById('expSagaRoleEn').value = exp.sagaRoleEn;
+            if (exp.sagaDate) document.getElementById('expSagaDate').value = exp.sagaDate;
+            if (exp.sagaUrl) document.getElementById('expSagaUrl').value = exp.sagaUrl;
+            if (exp.sagaDesc) document.getElementById('expSagaDesc').value = exp.sagaDesc;
+        }
+
+        function handleFablabSave(e) {
+            e.preventDefault();
+            const exp = getExpData();
+            exp.fablabRole = document.getElementById('expFablabRole').value.trim();
+            exp.fablabRoleEn = document.getElementById('expFablabRoleEn').value.trim();
+            exp.fablabDate = document.getElementById('expFablabDate').value.trim();
+            exp.fablabLogo = document.getElementById('expFablabLogo').value.trim();
+            exp.fablabDesc = document.getElementById('expFablabDesc').value.trim();
+            exp.fablabDescEn = document.getElementById('expFablabDescEn').value.trim();
+            saveExpData(exp);
+            alert('Dados do FabLab Coimbra guardados com sucesso!');
+        }
+
+        function handleSagaSave(e) {
+            e.preventDefault();
+            const exp = getExpData();
+            exp.sagaRole = document.getElementById('expSagaRole').value.trim();
+            exp.sagaRoleEn = document.getElementById('expSagaRoleEn').value.trim();
+            exp.sagaDate = document.getElementById('expSagaDate').value.trim();
+            exp.sagaUrl = document.getElementById('expSagaUrl').value.trim();
+            exp.sagaDesc = document.getElementById('expSagaDesc').value.trim();
+            saveExpData(exp);
+            alert('Dados da Saga Future guardados com sucesso!');
+        }
+
+        function loadWorkshops() {
+            const workshops = getWorkshops();
+            const container = document.getElementById('workshopsContainer');
+            container.innerHTML = '';
+
+            if (workshops.length === 0) {
+                container.innerHTML = '<p style="color: #6b7280; font-style: italic;">Nenhum workshop adicional registado. O workshop de formação técnica oficial é mantido no portfólio.</p>';
+                return;
+            }
+
+            workshops.forEach((ws) => {
+                const item = document.createElement('div');
+                item.className = 'project-item';
+                item.innerHTML = `
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="project-category">${ws.org} • ${ws.date}</span>
+                            <h4>${ws.title}</h4>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: #4b5563;">${ws.desc || ''}</p>
+                            ${ws.role ? '<div style="font-size: 0.82rem; color: #6b7280; margin-top: 0.35rem;"><strong>Participação:</strong> ' + ws.role + '</div>' : ''}
+                            ${ws.link ? '<div style="font-size: 0.82rem; color: #9333ea; margin-top: 0.25rem;"><strong>Link:</strong> ' + ws.link + '</div>' : ''}
+                        </div>
+                        <div class="project-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="editWorkshop('${ws.id}')">Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteWorkshop('${ws.id}')">Eliminar</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function resetWorkshopForm() {
+            document.getElementById('workshopForm').reset();
+            document.getElementById('editWorkshopId').value = '';
+        }
+
+        function editWorkshop(id) {
+            const ws = getWorkshops().find(w => w.id === id);
+            if (!ws) return;
+            document.getElementById('editWorkshopId').value = ws.id;
+            document.getElementById('wsTitle').value = ws.title || '';
+            document.getElementById('wsOrg').value = ws.org || '';
+            document.getElementById('wsDate').value = ws.date || '';
+            document.getElementById('wsRole').value = ws.role || '';
+            document.getElementById('wsDesc').value = ws.desc || '';
+            document.getElementById('wsLink').value = ws.link || '';
+            document.getElementById('wsPhotos').value = ws.photos ? ws.photos.join(', ') : (ws.photo || '');
+            document.getElementById('workshopForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleWorkshopSubmit(e) {
+            e.preventDefault();
+            const workshops = getWorkshops();
+            const editId = document.getElementById('editWorkshopId').value;
+            const photosVal = document.getElementById('wsPhotos').value.split(',').map(s => s.trim()).filter(Boolean);
+
+            const wsData = {
+                id: editId || 'ws-' + Date.now(),
+                title: document.getElementById('wsTitle').value.trim(),
+                org: document.getElementById('wsOrg').value.trim(),
+                date: document.getElementById('wsDate').value.trim(),
+                role: document.getElementById('wsRole').value.trim(),
+                desc: document.getElementById('wsDesc').value.trim(),
+                link: document.getElementById('wsLink').value.trim(),
+                photo: photosVal.length > 0 ? photosVal[0] : '',
+                photos: photosVal
+            };
+
+            if (editId) {
+                const idx = workshops.findIndex(w => w.id === editId);
+                if (idx !== -1) {
+                    workshops[idx] = wsData;
+                } else {
+                    workshops.push(wsData);
+                }
+            } else {
+                workshops.push(wsData);
+            }
+
+            saveWorkshops(workshops);
+            resetWorkshopForm();
+            loadWorkshops();
+            alert('Workshop guardado com sucesso!');
+        }
+
+        function deleteWorkshop(id) {
+            if (!confirm('Eliminar este workshop?')) return;
+            let workshops = getWorkshops();
+            workshops = workshops.filter(w => w.id !== id);
+            saveWorkshops(workshops);
+            loadWorkshops();
+        }
+
+        // Atualizar controlo switchTab
+        const origSwitchTab = switchTab;
+        switchTab = function(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            if (tab === 'web') {
+                document.getElementById('tabBtnWeb').classList.add('active');
+                document.getElementById('tabWebContent').classList.add('active');
+            } else if (tab === '3d') {
+                document.getElementById('tabBtn3D').classList.add('active');
+                document.getElementById('tab3DContent').classList.add('active');
+            } else if (tab === 'exp') {
+                document.getElementById('tabBtnExp').classList.add('active');
+                document.getElementById('tabExpContent').classList.add('active');
+            } else if (tab === 'skills') {
+                document.getElementById('tabBtnSkills').classList.add('active');
+                document.getElementById('tabSkillsContent').classList.add('active');
+                loadEducation();
+            }
+        };
+
+        
+        // --- 5. GESTÃO DE FORMAÇÃO & CERTIFICAÇÕES (ETAPA 8) ---
+        function getEducation() {
+            return JSON.parse(localStorage.getItem('custom_education') || '[]');
+        }
+
+        function saveEducation(data) {
+            localStorage.setItem('custom_education', JSON.stringify(data));
+        }
+
+        function loadEducation() {
+            const edu = getEducation();
+            const container = document.getElementById('educationContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (edu.length === 0) {
+                container.innerHTML = '<p style="color: #6b7280; font-style: italic;">Nenhuma formação ou certificação registada. A secção no website público permanecerá oculta conforme as diretrizes.</p>';
+                return;
+            }
+
+            edu.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'project-item';
+                div.innerHTML = `
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="project-category">${item.type} • ${item.date || 'Concluído'}</span>
+                            <h4>${item.title}</h4>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: #4b5563;">${item.institution || ''}</p>
+                            ${item.link ? `<div style="font-size: 0.82rem; color: #9333ea; margin-top: 0.25rem;"><strong>Link:</strong> ${item.link}</div>` : ''}
+                        </div>
+                        <div class="project-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="editEducation('${item.id}')">Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteEducation('${item.id}')">Eliminar</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function resetEducationForm() {
+            document.getElementById('educationForm').reset();
+            document.getElementById('editEducationId').value = '';
+        }
+
+        function editEducation(id) {
+            const item = getEducation().find(e => e.id === id);
+            if (!item) return;
+            document.getElementById('editEducationId').value = item.id;
+            document.getElementById('edType').value = item.type || 'Certificação Técnica';
+            document.getElementById('edTitle').value = item.title || '';
+            document.getElementById('edInstitution').value = item.institution || '';
+            document.getElementById('edDate').value = item.date || '';
+            document.getElementById('edLink').value = item.link || '';
+            document.getElementById('educationForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleEducationSubmit(e) {
+            e.preventDefault();
+            const eduList = getEducation();
+            const editId = document.getElementById('editEducationId').value;
+
+            const edData = {
+                id: editId || 'ed-' + Date.now(),
+                type: document.getElementById('edType').value,
+                title: document.getElementById('edTitle').value.trim(),
+                institution: document.getElementById('edInstitution').value.trim(),
+                date: document.getElementById('edDate').value.trim(),
+                link: document.getElementById('edLink').value.trim()
+            };
+
+            if (editId) {
+                const idx = eduList.findIndex(e => e.id === editId);
+                if (idx !== -1) eduList[idx] = edData;
+                else eduList.push(edData);
+            } else {
+                eduList.push(edData);
+            }
+
+            saveEducation(eduList);
+            resetEducationForm();
+            loadEducation();
+            alert('Formação/Certificação guardada com sucesso!');
+        }
+
+        function deleteEducation(id) {
+            if (!confirm('Eliminar esta formação/certificação?')) return;
+            let eduList = getEducation();
+            eduList = eduList.filter(e => e.id !== id);
+            saveEducation(eduList);
+            loadEducation();
+        }
+  
+        loadExpForms();
+        loadWorkshops();
+        loadWebProjects();
+        load3DProjects();
     </script>
 </body>
 </html>

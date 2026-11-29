@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <title>Guilherme Santos — Professional Resume</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 12mm 10mm 12mm;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-size: 8.8pt;
+      line-height: 1.45;
+    }
+    .cv-container {
+      width: 100%;
+      max-width: 190mm;
+      margin: 0 auto;
+    }
+    
+    /* Top Decorative Accent */
+    .top-bar {
+      height: 4px;
+      background: #7E22CE;
+      margin-bottom: 12px;
+      border-radius: 2px;
+    }
+
+    /* Header */
+    .cv-header {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .cv-name {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .cv-role {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #7E22CE;
+      margin-top: 2px;
+    }
+    .cv-sub {
+      font-size: 8pt;
+      color: #64748B;
+      margin-top: 2px;
+    }
+    .cv-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 8pt;
+      color: #334155;
+    }
+    .cv-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cv-contact-item a {
+      color: #334155;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Section Styling */
+    .cv-section {
+      margin-bottom: 11px;
+    }
+    .section-title {
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0F172A;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 10px;
+      background: #7E22CE;
+      border-radius: 1px;
+    }
+
+    /* Summary & Focus */
+    .summary-p {
+      font-size: 8.5pt;
+      line-height: 1.45;
+      color: #334155;
+      text-align: justify;
+    }
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .chip {
+      background: #F3E8FF;
+      color: #6B21A8;
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    /* Experiences */
+    .exp-entry {
+      margin-bottom: 9px;
+      page-break-inside: avoid;
+    }
+    .exp-entry:last-child {
+      margin-bottom: 0;
+    }
+    .exp-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .exp-company {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .exp-period {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #64748B;
+    }
+    .exp-role-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .exp-role {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #7E22CE;
+    }
+    .exp-badge {
+      font-size: 6.5pt;
+      font-weight: 700;
+      background: #ECFDF5;
+      color: #047857;
+      padding: 1px 5px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .exp-desc {
+      font-size: 8pt;
+      color: #475569;
+      margin-bottom: 3px;
+      font-style: italic;
+    }
+    .exp-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .exp-list li {
+      position: relative;
+      padding-left: 10px;
+      font-size: 8pt;
+      line-height: 1.4;
+      color: #334155;
+      margin-bottom: 2px;
+    }
+    .exp-list li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      color: #A855F7;
+      font-size: 8pt;
+    }
+
+    /* Projects */
+    .proj-entry {
+      margin-bottom: 6px;
+      page-break-inside: avoid;
+    }
+    .proj-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .proj-name {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .proj-badge {
+      font-size: 6.5pt;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: #475569;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #E2E8F0;
+    }
+    .proj-desc {
+      font-size: 7.8pt;
+      line-height: 1.4;
+      color: #334155;
+      margin-top: 1px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      page-break-inside: avoid;
+    }
+    .skill-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .skill-cat {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #0F172A;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .skill-items {
+      font-size: 7.5pt;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* 2 Columns: Methodology & Languages */
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 12px;
+      page-break-inside: avoid;
+    }
+    .method-item {
+      font-size: 7.8pt;
+      line-height: 1.4;
+      margin-bottom: 2px;
+      color: #334155;
+    }
+    .method-item strong {
+      color: #0F172A;
+    }
+    .lang-entry {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      padding: 3px 0;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+    .lang-entry:last-child {
+      border-bottom: none;
+    }
+    .lang-title { font-weight: 700; color: #0F172A; }
+    .lang-sub { color: #64748B; font-size: 7.5pt; }
+
+    /* Footer */
+    .cv-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-container">
+    <div class="top-bar"></div>
+
+    <header class="cv-header">
+      <h1 class="cv-name">Guilherme Santos</h1>
+      <div class="cv-role">Full-Stack Developer & Tech Founder</div>
+      <div class="cv-sub">Founder at Saga Future · Creator of Saga Connect · FabLab Coimbra</div>
+
+      <div class="cv-contacts">
+        <span class="cv-contact-item">📍 Coimbra, Portugal</span>
+        <span class="cv-contact-item">✉️ <a href="mailto:contato@sagafuture.com">contato@sagafuture.com</a></span>
+        <span class="cv-contact-item">🔗 <a href="https://linkedin.com/in/guilherme-santos-695b90133">linkedin.com/in/guilherme-santos-695b90133</a></span>
+        <span class="cv-contact-item">🌐 <a href="https://guilherme.sagafuture.com">guilherme.sagafuture.com</a></span>
+      </div>
+    </header>
+
+    <!-- Resumo -->
+    <section class="cv-section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-p">Full-Stack Developer and technology founder focused on the intersection of modern software, digital fabrication, cloud infrastructure, and rapid prototyping. Founder of Saga Future and creator of the Saga Connect technological ecosystem. Solid technical experience at FabLab Coimbra developing physical and digital solutions, precision CAD technical design, and additive manufacturing.</p>
+      <div class="chips-row">
+        <span class="chip">Full-Stack</span><span class="chip">SaaS & IoT</span><span class="chip">NFC Technology</span><span class="chip">FDM 3D Printing</span><span class="chip">Rapid Prototyping</span><span class="chip">Cloud Architecture</span>
+      </div>
+    </section>
+
+    <!-- Experiência Profissional -->
+    <section class="cv-section">
+      <h2 class="section-title">Professional Experience</h2>
+
+      <!-- Exp 1: Saga Future -->
+      <div class="exp-entry">
+        <div class="exp-title-row">
+          <span class="exp-company">Saga Future</span>
+          <span class="exp-period">2024 — Present</span>
+        </div>
+        <div class="exp-role-row">
+          <span class="exp-role">Founder & Tech Lead / Full-Stack Developer</span>
+          <span class="exp-badge">Current</span>
+        </div>
+        <p class="exp-desc">Technology leadership, systems architecture, and comprehensive engineering of physical and digital products.</p>
+        <ul class="exp-list">
+          <li>Conceptualization, architecture, and deployment of Saga Connect: an end-to-end SaaS ecosystem integrated with NFC hardware for customer loyalty and digital presence.</li><li>Engineering of responsive Web Applications and Admin Portal using React, TypeScript, Node.js, and hybrid databases (SQL/NoSQL).</li><li>In-house production of smart keychains and interactive stands with embedded NFC chips via high-precision FDM 3D printing.</li><li>Commercial adoption proven across retail clients (Barbearia Vip, Pastelaria Doce Sabor, Estética Bem-Estar, among others).</li><li>Full management of cloud deployment infrastructure (AWS, Docker, CI/CD) and security protocols.</li>
+        </ul>
+      </div>
+
+      <!-- Exp 2: FabLab Coimbra -->
+      <div class="exp-entry" style="margin-top: 7px;">
+        <div class="exp-title-row">
+          <span class="exp-company">FabLab Coimbra</span>
+          <span class="exp-period">2023 — Present</span>
+        </div>
+        <div class="exp-role-row">
+          <span class="exp-role">Digital Fabrication & Prototyping Technologist</span>
+          <span class="exp-badge">Current · On-site</span>
+        </div>
+        <p class="exp-desc">Technical innovation laboratory supporting multidisciplinary civil engineering and architecture prototyping.</p>
+        <ul class="exp-list">
+          <li>Parametric 3D modeling and high-precision CAD technical design for engineering projects and physical mockups.</li><li>Operation, tuning, and calibration of precision FDM 3D printing equipment, laser cutting, and CNC machining.</li><li>Production of large-scale industrial structural models (truss frameworks with millimeter-level tolerances).</li><li>Technical consulting and prototyping guidance for tech startups, researchers, and creators.</li>
+        </ul>
+      </div>
+
+      <!-- Exp 3: Workshops -->
+      <div class="exp-entry" style="margin-top: 7px;">
+        <div class="exp-title-row">
+          <span class="exp-company">Workshops & Technical Training</span>
+          <span class="exp-period">2024 — Present</span>
+        </div>
+        <div class="exp-role-row">
+          <span class="exp-role">Technical Speaker & Instructor (Novotecna / FabLab Coimbra)</span>
+          <span class="exp-badge">Technical Training</span>
+        </div>
+        <p class="exp-desc">Knowledge sharing and hands-on technical sessions for engineering students and industry professionals.</p>
+        <ul class="exp-list">
+          <li>Hands-on workshop on Digital Fabrication, CAD Modeling, and Rapid Prototyping at Novotecna.</li><li>Training participants in transitioning from digital CAD files to functional physical objects via additive manufacturing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projetos de Destaque -->
+    <section class="cv-section">
+      <h2 class="section-title">Key Projects</h2>
+      <div class="proj-entry">
+        <div class="proj-header">
+          <span class="proj-name">Saga Connect</span>
+          <span class="proj-badge">SaaS + NFC Hardware</span>
+        </div>
+        <p class="proj-desc">Instant customer interaction via NFC tap. Eliminates the friction of traditional app downloads and lengthy counter registration forms, reducing check-in time from 3 minutes to under 5 seconds with adoption rates exceeding 80%.</p>
+      </div>
+      <div class="proj-entry">
+        <div class="proj-header">
+          <span class="proj-name">Industrial Structural Scale Models</span>
+          <span class="proj-badge">Engineering & 3D Printing</span>
+        </div>
+        <p class="proj-desc">Comprehensive CAD engineering and additive fabrication of industrial structural frameworks and architectural scale models, verifying real-world structural fit and assembly.</p>
+      </div>
+      <div class="proj-entry">
+        <div class="proj-header">
+          <span class="proj-name">FabLab Coimbra Inventory System</span>
+          <span class="proj-badge">Internal Management Software</span>
+        </div>
+        <p class="proj-desc">Web platform for tracking and managing internal inventory of 3D printing filaments, consumables, tools, and machine reservations at FabLab Coimbra.</p>
+      </div>
+    </section>
+
+    <!-- Competências Técnicas -->
+    <section class="cv-section">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        
+          <div class="skill-box">
+            <div class="skill-cat">Frontend</div>
+            <div class="skill-items">React · JavaScript (ES6+) · TypeScript · Modular CSS · Semantic HTML5</div>
+          </div>
+        
+          <div class="skill-box">
+            <div class="skill-cat">Backend & APIs</div>
+            <div class="skill-items">Node.js · Express · RESTful APIs · Microservices · Business Logic</div>
+          </div>
+        
+          <div class="skill-box">
+            <div class="skill-cat">Databases</div>
+            <div class="skill-items">MySQL · MongoDB · Prisma ORM · SQL & NoSQL · Relational Modeling</div>
+          </div>
+        
+          <div class="skill-box">
+            <div class="skill-cat">Cloud & DevOps</div>
+            <div class="skill-items">AWS · Google Cloud · Docker · Git / GitHub · CI/CD & Linux</div>
+          </div>
+        
+          <div class="skill-box">
+            <div class="skill-cat">Digital Fabrication</div>
+            <div class="skill-items">3D Modeling (CAD) · FDM 3D Printing · NFC Technology · Rapid Prototyping</div>
+          </div>
+        
+          <div class="skill-box">
+            <div class="skill-cat">Artificial Intelligence</div>
+            <div class="skill-items">LLM API Integrations · Prompt Engineering · Workflow Automation</div>
+          </div>
+        
+      </div>
+    </section>
+
+    <!-- Metodologia e Idiomas -->
+    <div class="two-cols">
+      <section class="cv-section">
+        <h2 class="section-title">Development Methodology</h2>
+        
+          <div class="method-item">
+            <strong>01 — Analysis:</strong> In-depth understanding of business requirements and technical challenges.
+          </div>
+        
+          <div class="method-item">
+            <strong>02 — Planning:</strong> Architectural blueprint, modular data models, and manufacturing viability.
+          </div>
+        
+          <div class="method-item">
+            <strong>03 — Development:</strong> Clean, maintainable code, componentization, and iterative hardware-software testing.
+          </div>
+        
+          <div class="method-item">
+            <strong>04 — Testing & Launch:</strong> Rigorous quality validation, production deployment, and telemetry.
+          </div>
+        
+      </section>
+
+      <section class="cv-section">
+        <h2 class="section-title">Languages</h2>
+        
+          <div class="lang-entry">
+            <span class="lang-title">Portuguese</span>
+            <span class="lang-sub">Native (Brazilian Variant)</span>
+          </div>
+        
+          <div class="lang-entry">
+            <span class="lang-title">English</span>
+            <span class="lang-sub">Conversational (American Variant)</span>
+          </div>
+        
+      </section>
+    </div>
+
+    <footer class="cv-footer">
+      <span>Guilherme Santos — Full-Stack Developer & Tech Founder</span>
+      <span>Officially generated from guilherme.sagafuture.com. All rights reserved.</span>
+    </footer>
+  </div>
+</body>
+</html>
