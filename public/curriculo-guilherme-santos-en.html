@@ -6,7 +6,7 @@
   <style>
     @page {
       size: A4;
-      margin: 10mm 12mm 10mm 12mm;
+      margin: 7.5mm 11mm 7.5mm 11mm;
     }
     *, *::before, *::after {
       box-sizing: border-box;
@@ -19,12 +19,12 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: #FFFFFF;
       color: #1E293B;
-      font-size: 8.8pt;
-      line-height: 1.45;
+      font-size: 8.1pt;
+      line-height: 1.35;
     }
     .cv-container {
       width: 100%;
-      max-width: 190mm;
+      max-width: 192mm;
       margin: 0 auto;
     }
     
@@ -32,40 +32,40 @@
     .top-bar {
       height: 4px;
       background: #7E22CE;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       border-radius: 2px;
     }
 
     /* Header */
     .cv-header {
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 1px solid #E2E8F0;
     }
     .cv-name {
-      font-size: 20pt;
+      font-size: 18.5pt;
       font-weight: 800;
       color: #0F172A;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1.08;
     }
     .cv-role {
-      font-size: 11pt;
+      font-size: 10pt;
       font-weight: 700;
       color: #7E22CE;
       margin-top: 2px;
     }
     .cv-sub {
-      font-size: 8pt;
+      font-size: 7.7pt;
       color: #64748B;
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .cv-contacts {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 8px;
-      font-size: 8pt;
+      gap: 11px;
+      margin-top: 5px;
+      font-size: 7.6pt;
       color: #334155;
     }
     .cv-contact-item {
@@ -81,16 +81,16 @@
 
     /* Section Styling */
     .cv-section {
-      margin-bottom: 11px;
+      margin-bottom: 8px;
     }
     .section-title {
-      font-size: 9pt;
+      font-size: 8.4pt;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #0F172A;
-      margin-bottom: 6px;
-      padding-bottom: 3px;
+      margin-bottom: 4px;
+      padding-bottom: 2px;
       border-bottom: 1px solid #E2E8F0;
       display: flex;
       align-items: center;
@@ -100,36 +100,36 @@
       content: '';
       display: inline-block;
       width: 3px;
-      height: 10px;
+      height: 9px;
       background: #7E22CE;
       border-radius: 1px;
     }
 
     /* Summary & Focus */
     .summary-p {
-      font-size: 8.5pt;
-      line-height: 1.45;
+      font-size: 7.9pt;
+      line-height: 1.36;
       color: #334155;
       text-align: justify;
     }
     .chips-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
+      gap: 4px;
+      margin-top: 4px;
     }
     .chip {
       background: #F3E8FF;
       color: #6B21A8;
-      font-size: 7.2pt;
+      font-size: 6.9pt;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 1.5px 6.5px;
       border-radius: 10px;
     }
 
     /* Experiences */
     .exp-entry {
-      margin-bottom: 9px;
+      margin-bottom: 6px;
       page-break-inside: avoid;
     }
     .exp-entry:last-child {
@@ -141,12 +141,12 @@
       align-items: baseline;
     }
     .exp-company {
-      font-size: 9.5pt;
+      font-size: 8.9pt;
       font-weight: 700;
       color: #0F172A;
     }
     .exp-period {
-      font-size: 7.5pt;
+      font-size: 7.3pt;
       font-weight: 600;
       color: #64748B;
     }
@@ -154,15 +154,15 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
     }
     .exp-role {
-      font-size: 8.5pt;
+      font-size: 8pt;
       font-weight: 600;
       color: #7E22CE;
     }
     .exp-badge {
-      font-size: 6.5pt;
+      font-size: 6.2pt;
       font-weight: 700;
       background: #ECFDF5;
       color: #047857;
@@ -172,9 +172,9 @@
       letter-spacing: 0.04em;
     }
     .exp-desc {
-      font-size: 8pt;
+      font-size: 7.5pt;
       color: #475569;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       font-style: italic;
     }
     .exp-list {
@@ -183,24 +183,27 @@
     }
     .exp-list li {
       position: relative;
-      padding-left: 10px;
-      font-size: 8pt;
-      line-height: 1.4;
+      padding-left: 9px;
+      font-size: 7.55pt;
+      line-height: 1.32;
       color: #334155;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .exp-list li::before {
       content: '▪';
       position: absolute;
       left: 0;
       color: #A855F7;
-      font-size: 8pt;
+      font-size: 7.4pt;
     }
 
     /* Projects */
     .proj-entry {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       page-break-inside: avoid;
+    }
+    .proj-entry:last-child {
+      margin-bottom: 0;
     }
     .proj-header {
       display: flex;
@@ -208,22 +211,22 @@
       gap: 6px;
     }
     .proj-name {
-      font-size: 9pt;
+      font-size: 8.4pt;
       font-weight: 700;
       color: #0F172A;
     }
     .proj-badge {
-      font-size: 6.5pt;
+      font-size: 6.2pt;
       font-weight: 700;
       background: #F1F5F9;
       color: #475569;
-      padding: 1px 5px;
+      padding: 0.5px 5px;
       border-radius: 4px;
       border: 1px solid #E2E8F0;
     }
     .proj-desc {
-      font-size: 7.8pt;
-      line-height: 1.4;
+      font-size: 7.45pt;
+      line-height: 1.32;
       color: #334155;
       margin-top: 1px;
     }
@@ -232,40 +235,40 @@
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 5px;
       page-break-inside: avoid;
     }
     .skill-box {
       background: #F8FAFC;
       border: 1px solid #E2E8F0;
-      border-radius: 6px;
-      padding: 5px 8px;
+      border-radius: 5px;
+      padding: 4px 7px;
     }
     .skill-cat {
-      font-size: 7.5pt;
+      font-size: 7pt;
       font-weight: 700;
       color: #0F172A;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 3px;
+      margin-bottom: 1.5px;
     }
     .skill-items {
-      font-size: 7.5pt;
+      font-size: 7.15pt;
       color: #475569;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     /* 2 Columns: Methodology & Languages */
     .two-cols {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 12px;
+      gap: 10px;
       page-break-inside: avoid;
     }
     .method-item {
-      font-size: 7.8pt;
-      line-height: 1.4;
-      margin-bottom: 2px;
+      font-size: 7.35pt;
+      line-height: 1.32;
+      margin-bottom: 1.5px;
       color: #334155;
     }
     .method-item strong {
@@ -274,24 +277,24 @@
     .lang-entry {
       display: flex;
       justify-content: space-between;
-      font-size: 8pt;
-      padding: 3px 0;
+      font-size: 7.5pt;
+      padding: 2.5px 0;
       border-bottom: 1px dashed #E2E8F0;
     }
     .lang-entry:last-child {
       border-bottom: none;
     }
     .lang-title { font-weight: 700; color: #0F172A; }
-    .lang-sub { color: #64748B; font-size: 7.5pt; }
+    .lang-sub { color: #64748B; font-size: 7.1pt; }
 
     /* Footer */
     .cv-footer {
-      margin-top: 10px;
-      padding-top: 6px;
+      margin-top: 6px;
+      padding-top: 4px;
       border-top: 1px solid #E2E8F0;
       display: flex;
       justify-content: space-between;
-      font-size: 7pt;
+      font-size: 6.7pt;
       color: #94A3B8;
     }
   </style>
@@ -302,8 +305,8 @@
 
     <header class="cv-header">
       <h1 class="cv-name">Guilherme Santos</h1>
-      <div class="cv-role">Full-Stack Developer & Tech Founder</div>
-      <div class="cv-sub">Founder at Saga Future · Creator of Saga Connect · FabLab Coimbra</div>
+      <div class="cv-role">Full-Stack Developer &amp; Tech Founder</div>
+      <div class="cv-sub">Founder of Saga Future · Creator of Saga Connect · FabLab Coimbra</div>
 
       <div class="cv-contacts">
         <span class="cv-contact-item">📍 Coimbra, Portugal</span>
@@ -313,16 +316,16 @@
       </div>
     </header>
 
-    <!-- Resumo -->
+    <!-- Summary -->
     <section class="cv-section">
       <h2 class="section-title">Professional Summary</h2>
-      <p class="summary-p">Full-Stack Developer and technology founder focused on the intersection of modern software, digital fabrication, cloud infrastructure, and rapid prototyping. Founder of Saga Future and creator of the Saga Connect technological ecosystem. Solid technical experience at FabLab Coimbra developing physical and digital solutions, precision CAD technical design, and additive manufacturing.</p>
+      <p class="summary-p">Full-Stack Developer and tech founder combining software development, digital fabrication, and prototyping to turn ideas into functional products. Founder of Saga Future, creator of Saga Connect — a digital loyalty platform integrating web applications, NFC technology, and 3D-printed custom keychains — and technology professional at FabLab Coimbra.</p>
       <div class="chips-row">
-        <span class="chip">Full-Stack</span><span class="chip">SaaS & IoT</span><span class="chip">NFC Technology</span><span class="chip">FDM 3D Printing</span><span class="chip">Rapid Prototyping</span><span class="chip">Cloud Architecture</span>
+        <span class="chip">Full-Stack</span><span class="chip">SaaS</span><span class="chip">NFC Technology</span><span class="chip">FDM 3D Printing</span><span class="chip">Prototyping</span>
       </div>
     </section>
 
-    <!-- Experiência Profissional -->
+    <!-- Professional Experience -->
     <section class="cv-section">
       <h2 class="section-title">Professional Experience</h2>
 
@@ -330,157 +333,148 @@
       <div class="exp-entry">
         <div class="exp-title-row">
           <span class="exp-company">Saga Future</span>
-          <span class="exp-period">2024 — Present</span>
+          <span class="exp-period">2025 — Present</span>
         </div>
         <div class="exp-role-row">
-          <span class="exp-role">Founder & Tech Lead / Full-Stack Developer</span>
-          <span class="exp-badge">Current</span>
+          <span class="exp-role">Founder &amp; Tech Developer</span>
+          <span class="exp-badge">Present</span>
         </div>
-        <p class="exp-desc">Technology leadership, systems architecture, and comprehensive engineering of physical and digital products.</p>
+        <p class="exp-desc">Creation and development of proprietary tech products and custom solutions for businesses in Portugal.</p>
         <ul class="exp-list">
-          <li>Conceptualization, architecture, and deployment of Saga Connect: an end-to-end SaaS ecosystem integrated with NFC hardware for customer loyalty and digital presence.</li><li>Engineering of responsive Web Applications and Admin Portal using React, TypeScript, Node.js, and hybrid databases (SQL/NoSQL).</li><li>In-house production of smart keychains and interactive stands with embedded NFC chips via high-precision FDM 3D printing.</li><li>Commercial adoption proven across retail clients (Barbearia Vip, Pastelaria Doce Sabor, Estética Bem-Estar, among others).</li><li>Full management of cloud deployment infrastructure (AWS, Docker, CI/CD) and security protocols.</li>
+          <li>End-to-end ideation, full-stack architecture, and development of Saga Connect (React, TypeScript, Node.js, Modular CSS, NFC technology with NTAG213 / NTAG215 chips, and FDM 3D printing).</li>
+          <li>Development of professional websites, e-commerce platforms, booking systems, management dashboards, APIs, and workflow automations.</li>
+          <li>3D modeling, FDM 3D printing, and production of custom counter displays and keychains with embedded NFC chips.</li>
+          <li>Commercial rollout of Saga Connect across businesses in Figueira da Foz and Portimão (Tem Coxinha, Cookie House, Vizinho II, Afhios, Raquel Ribeiro, and Jhon Bala Jones).</li>
         </ul>
       </div>
 
       <!-- Exp 2: FabLab Coimbra -->
-      <div class="exp-entry" style="margin-top: 7px;">
+      <div class="exp-entry" style="margin-top: 6px;">
         <div class="exp-title-row">
           <span class="exp-company">FabLab Coimbra</span>
-          <span class="exp-period">2023 — Present</span>
+          <span class="exp-period">2026 — Present</span>
         </div>
         <div class="exp-role-row">
-          <span class="exp-role">Digital Fabrication & Prototyping Technologist</span>
-          <span class="exp-badge">Current · On-site</span>
+          <span class="exp-role">Technology Professional</span>
+          <span class="exp-badge">Present · On-site</span>
         </div>
-        <p class="exp-desc">Technical innovation laboratory supporting multidisciplinary civil engineering and architecture prototyping.</p>
+        <p class="exp-desc">Working in a digital fabrication, tech experimentation, and project development environment in Coimbra, Portugal.</p>
         <ul class="exp-list">
-          <li>Parametric 3D modeling and high-precision CAD technical design for engineering projects and physical mockups.</li><li>Operation, tuning, and calibration of precision FDM 3D printing equipment, laser cutting, and CNC machining.</li><li>Production of large-scale industrial structural models (truss frameworks with millimeter-level tolerances).</li><li>Technical consulting and prototyping guidance for tech startups, researchers, and creators.</li>
+          <li>3D printing, modular planning, and physical prototyping, including technical structure and prototype assembly.</li>
+          <li>Maintenance, calibration, and operation of technical equipment and 3D printing workbenches.</li>
+          <li>Stock and inventory management, including building the FabLab Coimbra Inventory System for equipment, consumables, and requisitions.</li>
+          <li>Digital marketing support and delivery of hands-on 3D printing workshops.</li>
         </ul>
       </div>
 
       <!-- Exp 3: Workshops -->
-      <div class="exp-entry" style="margin-top: 7px;">
+      <div class="exp-entry" style="margin-top: 6px;">
         <div class="exp-title-row">
-          <span class="exp-company">Workshops & Technical Training</span>
-          <span class="exp-period">2024 — Present</span>
+          <span class="exp-company">Workshops &amp; Knowledge Sharing</span>
+          <span class="exp-period">2026 — Present</span>
         </div>
         <div class="exp-role-row">
-          <span class="exp-role">Technical Speaker & Instructor (Novotecna / FabLab Coimbra)</span>
-          <span class="exp-badge">Technical Training</span>
+          <span class="exp-role">Trainer &amp; Technical Lead (Novotecna / FabLab Coimbra)</span>
+          <span class="exp-badge">On-site Training</span>
         </div>
-        <p class="exp-desc">Knowledge sharing and hands-on technical sessions for engineering students and industry professionals.</p>
+        <p class="exp-desc">Hands-on sessions, trainings, and events dedicated to technology and digital fabrication.</p>
         <ul class="exp-list">
-          <li>Hands-on workshop on Digital Fabrication, CAD Modeling, and Rapid Prototyping at Novotecna.</li><li>Training participants in transitioning from digital CAD files to functional physical objects via additive manufacturing.</li>
+          <li>Led the 3D Printing &amp; Digital Fabrication Workshop at Novotecna / FabLab Coimbra.</li>
+          <li>Hands-on training for trainees and makers covering 3D printing fundamentals, file preparation, calibration, and technical equipment operation.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Projetos de Destaque -->
+    <!-- Selected Projects -->
     <section class="cv-section">
-      <h2 class="section-title">Key Projects</h2>
+      <h2 class="section-title">Selected Projects</h2>
       <div class="proj-entry">
         <div class="proj-header">
           <span class="proj-name">Saga Connect</span>
-          <span class="proj-badge">SaaS + NFC Hardware</span>
+          <span class="proj-badge">Proprietary Product · SaaS + NFC + 3D</span>
         </div>
-        <p class="proj-desc">Instant customer interaction via NFC tap. Eliminates the friction of traditional app downloads and lengthy counter registration forms, reducing check-in time from 3 minutes to under 5 seconds with adoption rates exceeding 80%.</p>
+        <p class="proj-desc">Digital loyalty platform combining a zero-install Web App (React, TypeScript, Node.js, Modular CSS), NFC chips (NTAG213 / NTAG215), and 3D-printed custom keychains for real-time point tracking, digital stamp validation, and reward redemption.</p>
       </div>
       <div class="proj-entry">
         <div class="proj-header">
-          <span class="proj-name">Industrial Structural Scale Models</span>
-          <span class="proj-badge">Engineering & 3D Printing</span>
+          <span class="proj-name">Maurício Gourmet</span>
+          <span class="proj-badge">E-commerce</span>
         </div>
-        <p class="proj-desc">Comprehensive CAD engineering and additive fabrication of industrial structural frameworks and architectural scale models, verifying real-world structural fit and assembly.</p>
+        <p class="proj-desc">Online ordering platform featuring a digital catalog, ordering system, admin dashboard, customer management, and responsive interface (mauricio-gourmet.sagafuture.com).</p>
       </div>
       <div class="proj-entry">
         <div class="proj-header">
           <span class="proj-name">FabLab Coimbra Inventory System</span>
-          <span class="proj-badge">Internal Management Software</span>
+          <span class="proj-badge">Management System</span>
         </div>
-        <p class="proj-desc">Web platform for tracking and managing internal inventory of 3D printing filaments, consumables, tools, and machine reservations at FabLab Coimbra.</p>
+        <p class="proj-desc">Internal web application for equipment, consumables, and requisition management developed to support FabLab Coimbra operations.</p>
+      </div>
+      <div class="proj-entry">
+        <div class="proj-header">
+          <span class="proj-name">Saga Future &amp; NFC Digital Fabrication</span>
+          <span class="proj-badge">Web &amp; Physical-Digital Integration</span>
+        </div>
+        <p class="proj-desc">Saga Future digital platform (sagafuture.com) and custom physical-digital solutions — counter displays and 3D-printed NFC keychains — delivered for Raquel Ribeiro, Cookie House, Kethlyn Amorim Beauty, and Ingrid Silva.</p>
       </div>
     </section>
 
-    <!-- Competências Técnicas -->
+    <!-- Technical Skills -->
     <section class="cv-section">
       <h2 class="section-title">Technical Skills</h2>
       <div class="skills-grid">
-        
-          <div class="skill-box">
-            <div class="skill-cat">Frontend</div>
-            <div class="skill-items">React · JavaScript (ES6+) · TypeScript · Modular CSS · Semantic HTML5</div>
-          </div>
-        
-          <div class="skill-box">
-            <div class="skill-cat">Backend & APIs</div>
-            <div class="skill-items">Node.js · Express · RESTful APIs · Microservices · Business Logic</div>
-          </div>
-        
-          <div class="skill-box">
-            <div class="skill-cat">Databases</div>
-            <div class="skill-items">MySQL · MongoDB · Prisma ORM · SQL & NoSQL · Relational Modeling</div>
-          </div>
-        
-          <div class="skill-box">
-            <div class="skill-cat">Cloud & DevOps</div>
-            <div class="skill-items">AWS · Google Cloud · Docker · Git / GitHub · CI/CD & Linux</div>
-          </div>
-        
-          <div class="skill-box">
-            <div class="skill-cat">Digital Fabrication</div>
-            <div class="skill-items">3D Modeling (CAD) · FDM 3D Printing · NFC Technology · Rapid Prototyping</div>
-          </div>
-        
-          <div class="skill-box">
-            <div class="skill-cat">Artificial Intelligence</div>
-            <div class="skill-items">LLM API Integrations · Prompt Engineering · Workflow Automation</div>
-          </div>
-        
+        <div class="skill-box">
+          <div class="skill-cat">Frontend</div>
+          <div class="skill-items">React · JavaScript · TypeScript · Modular CSS</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-cat">Backend &amp; APIs</div>
+          <div class="skill-items">Node.js · APIs · Business logic</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-cat">Databases</div>
+          <div class="skill-items">MySQL · MongoDB · Prisma · SQL &amp; NoSQL</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-cat">Cloud &amp; DevOps</div>
+          <div class="skill-items">AWS · Google Cloud · Docker · Microservices</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-cat">Digital Fabrication</div>
+          <div class="skill-items">3D Modeling · FDM 3D Printing · Prototyping · NFC Technology</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-cat">Artificial Intelligence</div>
+          <div class="skill-items">Generative AI · AI-Assisted Development</div>
+        </div>
       </div>
     </section>
 
-    <!-- Metodologia e Idiomas -->
+    <!-- Methodology & Languages -->
     <div class="two-cols">
-      <section class="cv-section">
+      <section class="cv-section" style="margin-bottom: 0;">
         <h2 class="section-title">Development Methodology</h2>
-        
-          <div class="method-item">
-            <strong>01 — Analysis:</strong> In-depth understanding of business requirements and technical challenges.
-          </div>
-        
-          <div class="method-item">
-            <strong>02 — Planning:</strong> Architectural blueprint, modular data models, and manufacturing viability.
-          </div>
-        
-          <div class="method-item">
-            <strong>03 — Development:</strong> Clean, maintainable code, componentization, and iterative hardware-software testing.
-          </div>
-        
-          <div class="method-item">
-            <strong>04 — Testing & Launch:</strong> Rigorous quality validation, production deployment, and telemetry.
-          </div>
-        
+        <div class="method-item"><strong>01 — Analysis:</strong> Understand the problem and requirements.</div>
+        <div class="method-item"><strong>02 — Planning:</strong> Define architecture and features.</div>
+        <div class="method-item"><strong>03 — Development:</strong> Build and integrate the solution.</div>
+        <div class="method-item"><strong>04 — Testing &amp; Deployment:</strong> Validate, launch, and monitor evolution.</div>
       </section>
 
-      <section class="cv-section">
+      <section class="cv-section" style="margin-bottom: 0;">
         <h2 class="section-title">Languages</h2>
-        
-          <div class="lang-entry">
-            <span class="lang-title">Portuguese</span>
-            <span class="lang-sub">Native (Brazilian Variant)</span>
-          </div>
-        
-          <div class="lang-entry">
-            <span class="lang-title">English</span>
-            <span class="lang-sub">Conversational (American Variant)</span>
-          </div>
-        
+        <div class="lang-entry">
+          <span class="lang-title">Portuguese</span>
+          <span class="lang-sub">Native (Brazilian variant)</span>
+        </div>
+        <div class="lang-entry">
+          <span class="lang-title">English</span>
+          <span class="lang-sub">Conversational (American variant)</span>
+        </div>
       </section>
     </div>
 
     <footer class="cv-footer">
-      <span>Guilherme Santos — Full-Stack Developer & Tech Founder</span>
-      <span>Officially generated from guilherme.sagafuture.com. All rights reserved.</span>
+      <span>Guilherme Santos — Full-Stack Developer &amp; Tech Founder</span>
+      <span>Generated from guilherme.sagafuture.com · All rights reserved.</span>
     </footer>
   </div>
 </body>
