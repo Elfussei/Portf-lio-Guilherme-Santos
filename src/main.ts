@@ -26,7 +26,7 @@ gsap.registerPlugin(ScrollTrigger);
   });
 
   // --- Funcionalidade de Edição Visual de Imagens ---
-  
+
   // Variáveis de edição
   let fileInput: HTMLInputElement | null = null;
   let currentEditingElement: HTMLElement | null = null;
@@ -49,7 +49,7 @@ gsap.registerPlugin(ScrollTrigger);
       (el as HTMLElement).style.cursor = 'pointer';
       (el as HTMLElement).title = 'Clique para alterar a imagem';
     }
-    
+
     // Tentar carregar imagem do localStorage caso exista
     const elId = el.getAttribute('id');
     if (elId) {
@@ -70,21 +70,21 @@ gsap.registerPlugin(ScrollTrigger);
 
   if (fileInput) {
     fileInput.addEventListener('change', (e) => {
-    const file = (e.target as HTMLInputElement).files?.[0];
-    if (file && currentEditingElement) {
-      const reader = new FileReader();
-      
-      reader.onload = (event) => {
-        const base64Img = event.target?.result as string;
-        
-        const img = new Image();
-        img.onload = () => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file && currentEditingElement) {
+        const reader = new FileReader();
+
+        reader.onload = (event) => {
+          const base64Img = event.target?.result as string;
+
+          const img = new Image();
+          img.onload = () => {
             const canvas = document.createElement('canvas');
             let width = img.width;
             let height = img.height;
             const MAX_WIDTH = 1200; // Reduzido para poupar ainda mais espaço
             const MAX_HEIGHT = 1200;
-            
+
             if (width > height) {
               if (width > MAX_WIDTH) {
                 height *= MAX_WIDTH / width;
@@ -96,38 +96,38 @@ gsap.registerPlugin(ScrollTrigger);
                 height = MAX_HEIGHT;
               }
             }
-            
+
             canvas.width = width;
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             if (ctx) {
-                ctx.drawImage(img, 0, 0, width, height);
-                // Comprimir para JPEG com 60% de qualidade
-                const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
-                
-                // Aplicar visualmente
-                applyImage(currentEditingElement!, compressedBase64);
-                
-                // Guardar no localStorage
-                const elId = currentEditingElement!.getAttribute('data-img-id');
-                if (elId) {
-                  try {
-                    localStorage.setItem(`img_${elId}`, compressedBase64);
-                  } catch (e) {
-                    console.warn('LocalStorage cheio!', e);
-                    alert('Aviso: Mesmo com compressão, a memória local está cheia. Limpe a cache do navegador.');
-                  }
+              ctx.drawImage(img, 0, 0, width, height);
+              // Comprimir para JPEG com 60% de qualidade
+              const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
+
+              // Aplicar visualmente
+              applyImage(currentEditingElement!, compressedBase64);
+
+              // Guardar no localStorage
+              const elId = currentEditingElement!.getAttribute('data-img-id');
+              if (elId) {
+                try {
+                  localStorage.setItem(`img_${elId}`, compressedBase64);
+                } catch (e) {
+                  console.warn('LocalStorage cheio!', e);
+                  alert('Aviso: Mesmo com compressão, a memória local está cheia. Limpe a cache do navegador.');
                 }
+              }
             }
+          };
+          img.src = base64Img;
         };
-        img.src = base64Img;
-      };
-      
-      reader.readAsDataURL(file);
-    }
-    // Limpar o input para permitir selecionar o mesmo ficheiro novamente se necessário
-    fileInput!.value = '';
-  });
+
+        reader.readAsDataURL(file);
+      }
+      // Limpar o input para permitir selecionar o mesmo ficheiro novamente se necessário
+      fileInput!.value = '';
+    });
   }
 
   function applyImage(el: HTMLElement, imgData: string) {
@@ -143,35 +143,35 @@ gsap.registerPlugin(ScrollTrigger);
   // --- Funcionalidade de Edição de Links ---
   const savedLinks = JSON.parse(localStorage.getItem('savedLinks') || '{}');
   const linkElements = document.querySelectorAll('.editable-link');
-  
+
   linkElements.forEach(el => {
     const id = el.id;
     const anchor = el as HTMLAnchorElement;
-    
+
     // Carregar dados salvos
     if (id && savedLinks[id]) {
       if (savedLinks[id].text) anchor.innerText = savedLinks[id].text;
       if (savedLinks[id].href) anchor.setAttribute('href', savedLinks[id].href);
     }
-    
+
     anchor.style.cursor = 'pointer';
     anchor.title = 'Clique para editar o link';
-    
+
     anchor.addEventListener('click', (e) => {
       e.preventDefault();
-      
+
       const currentText = anchor.innerText;
       const currentHref = anchor.getAttribute('href') || '';
-      
+
       const newText = prompt("Editar texto do link:", currentText);
       if (newText === null) return;
-      
+
       const newHref = prompt("Editar URL (Ex: https://... ou mailto:...):", currentHref);
       if (newHref === null) return;
-      
+
       anchor.innerText = newText;
       anchor.setAttribute('href', newHref);
-      
+
       if (id) {
         const links = JSON.parse(localStorage.getItem('savedLinks') || '{}');
         links[id] = { text: newText, href: newHref };
@@ -191,13 +191,13 @@ gsap.registerPlugin(ScrollTrigger);
   function openMenu() {
     if (!fullscreenMenu || !menuToggle) return;
     scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-    
+
     fullscreenMenu.classList.add('active');
     fullscreenMenu.setAttribute('aria-hidden', 'false');
     menuToggle.classList.add('menu-open');
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Fechar menu de navegação');
-    
+
     if (menuOverlay) {
       menuOverlay.classList.add('active');
       menuOverlay.setAttribute('aria-hidden', 'false');
@@ -218,7 +218,7 @@ gsap.registerPlugin(ScrollTrigger);
 
   function closeMenu(targetElement?: HTMLElement | null) {
     if (!fullscreenMenu || !menuToggle) return;
-    
+
     const wasOpen = fullscreenMenu.classList.contains('active');
     if (!wasOpen) return;
 
@@ -296,17 +296,17 @@ gsap.registerPlugin(ScrollTrigger);
   function applyLanguage(lang: SupportedLang) {
     currentLang = lang;
     document.documentElement.lang = lang;
-    
+
     // Atualiza metadados SEO
     const metaDesc = document.querySelector('meta[name="description"]');
     const ogDesc = document.querySelector('meta[property="og:description"]');
     const twitterDesc = document.querySelector('meta[name="twitter:description"]');
     const ogLocale = document.querySelector('meta[property="og:locale"]');
-    
-    const descText = lang === 'en-US' 
+
+    const descText = lang === 'en-US'
       ? 'Guilherme Santos, Full-Stack Developer, founder of Saga Future, and creator of Saga Connect. Software development, NFC, 3D printing, and prototyping.'
       : 'Guilherme Santos, Full-Stack Developer, fundador da Saga Future e criador do Saga Connect. Desenvolvimento de software, NFC, impressão 3D e prototipagem.';
-    
+
     if (metaDesc) metaDesc.setAttribute('content', descText);
     if (ogDesc) ogDesc.setAttribute('content', descText);
     if (twitterDesc) twitterDesc.setAttribute('content', descText);
@@ -325,14 +325,16 @@ gsap.registerPlugin(ScrollTrigger);
       }
     });
 
-    // Atualiza links de descarregamento de CV conforme o idioma
+    // Atualiza links de descarregamento do CV bilíngue (PT & EN num único PDF)
     const heroCvBtn = document.getElementById('heroCvBtn') as HTMLAnchorElement | null;
     const contactoCvBtn = document.getElementById('contactoCvBtn') as HTMLAnchorElement | null;
-    const cvHref = lang === 'en-US' ? '/curriculo-guilherme-santos-en.pdf' : '/curriculo-guilherme-santos-pt.pdf';
-    const cvDownload = lang === 'en-US' ? 'Resume-Guilherme-Santos-EN.pdf' : 'Curriculo-Guilherme-Santos-PT.pdf';
+    const cvHref = '/curriculo-guilherme-santos-pt-en.pdf';
+    const cvDownload = lang === 'en-US' ? 'Resume-Guilherme-Santos-PT-EN.pdf' : 'Curriculo-Guilherme-Santos-PT-EN.pdf';
+    const cvAria = lang === 'en-US' ? 'Download Resume in PDF (PT/EN)' : 'Descarregar Currículo em PDF (PT/EN)';
     if (heroCvBtn) {
       heroCvBtn.href = cvHref;
       heroCvBtn.setAttribute('download', cvDownload);
+      heroCvBtn.setAttribute('aria-label', cvAria);
     }
     if (contactoCvBtn) {
       contactoCvBtn.href = cvHref;
@@ -361,7 +363,7 @@ gsap.registerPlugin(ScrollTrigger);
         applyLanguage(targetLang);
         try {
           localStorage.setItem('preferred_lang', targetLang);
-        } catch (err) {}
+        } catch (err) { }
       }
     });
   });
@@ -380,7 +382,7 @@ gsap.registerPlugin(ScrollTrigger);
       if (savedLang === 'en-US' || savedLang === 'pt-PT') {
         initialLang = savedLang;
       }
-    } catch (err) {}
+    } catch (err) { }
   }
   applyLanguage(initialLang);
 
@@ -454,7 +456,7 @@ gsap.registerPlugin(ScrollTrigger);
   const grids = document.querySelectorAll('.solucoes-grid, .tech-grid, .porque-grid, .project-content');
   grids.forEach(grid => {
     const cards = grid.querySelectorAll('.stagger-in');
-    if(cards.length > 0) {
+    if (cards.length > 0) {
       gsap.from(cards, {
         scrollTrigger: {
           trigger: grid,
@@ -485,7 +487,7 @@ gsap.registerPlugin(ScrollTrigger);
     });
   });
 
-    // --- Saga Connect NFC Micro-Animation ---
+  // --- Saga Connect NFC Micro-Animation ---
   const sagaSection = document.getElementById('saga-connect');
   if (sagaSection) {
     if (!prefersReducedMotion) {
@@ -600,18 +602,18 @@ gsap.registerPlugin(ScrollTrigger);
         start: 'top 75%',
       }
     });
-    
+
     tl.from('.footer-title, .footer-top .tag', { opacity: 0, y: 30, duration: 0.6, stagger: 0.1, ease: 'power2.out' })
       .from('.footer-photo', { opacity: 0, scale: 0.8, duration: 0.6, ease: 'back.out(1.5)' }, "-=0.4")
       .from('.footer-card', { opacity: 0, x: -30, duration: 0.6, ease: 'power2.out' }, "-=0.4")
-      .from('.phone-mockup-comp', { 
-        opacity: 0, 
-        y: 50, 
-        rotation: 0, 
-        scale: 0.8, 
-        duration: 0.8, 
-        stagger: 0.1, 
-        ease: 'back.out(1.5)' 
+      .from('.phone-mockup-comp', {
+        opacity: 0,
+        y: 50,
+        rotation: 0,
+        scale: 0.8,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'back.out(1.5)'
       }, "-=0.2");
   }
 
@@ -622,7 +624,7 @@ gsap.registerPlugin(ScrollTrigger);
     // Apenas projetos publicados são renderizados para utilizadores finais
     const publicProjects = customProjects.filter((p: any) => p.published !== false);
     let dynamicHTML = '';
-    
+
     publicProjects.forEach((p: any) => {
       const featuresHtml = (p.features && Array.isArray(p.features) && p.features.length > 0)
         ? p.features.map((f: string) => `
@@ -680,7 +682,7 @@ gsap.registerPlugin(ScrollTrigger);
         </div>
       `;
     });
-    
+
     if (publicProjects.length > 0) {
       dynamicContainer.innerHTML = dynamicHTML;
     }
@@ -729,7 +731,7 @@ gsap.registerPlugin(ScrollTrigger);
     const custom3DProjects = JSON.parse(localStorage.getItem('custom_3d_projects') || '[]');
     // Apenas projetos publicados são renderizados (projetos confidenciais/rascunhos permanecem ocultos)
     const public3DProjects = custom3DProjects.filter((p: any) => p.published !== false);
-    
+
     if (public3DProjects.length > 0) {
       let dynamic3DHTML = '';
       public3DProjects.forEach((p: any) => {
@@ -1014,7 +1016,7 @@ gsap.registerPlugin(ScrollTrigger);
       try {
         const res = await fetch('/index.html?t=' + Date.now());
         const htmlText = await res.text();
-        
+
         const parser = new DOMParser();
         const doc = parser.parseFromString(htmlText, 'text/html');
 
@@ -1032,27 +1034,27 @@ gsap.registerPlugin(ScrollTrigger);
         const publicProjects = customProjects.filter((p: any) => p.published !== false);
 
         if (publicProjects.length > 0) {
-            let dynamicHTML = '';
-            publicProjects.forEach((p: any) => {
-                const featuresHtml = (p.features && Array.isArray(p.features) && p.features.length > 0)
-                  ? p.features.map((f: string) => `
+          let dynamicHTML = '';
+          publicProjects.forEach((p: any) => {
+            const featuresHtml = (p.features && Array.isArray(p.features) && p.features.length > 0)
+              ? p.features.map((f: string) => `
                     <div class="webdev-feature-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         <span>${f}</span>
                     </div>`).join('')
-                  : '';
+              : '';
 
-                const tagsHtml = (p.tags && Array.isArray(p.tags) && p.tags.length > 0)
-                  ? p.tags.map((t: string) => `<span class="webdev-tag-pill">${t}</span>`).join('')
-                  : '';
+            const tagsHtml = (p.tags && Array.isArray(p.tags) && p.tags.length > 0)
+              ? p.tags.map((t: string) => `<span class="webdev-tag-pill">${t}</span>`).join('')
+              : '';
 
-                const roleHtml = p.role ? `
+            const roleHtml = p.role ? `
                   <div class="webdev-card-role" style="font-size: 0.9rem; color: #6b7280; margin-bottom: 1.25rem;">
                       <strong style="color: #374151;" data-i18n-pt="Papel:" data-i18n-en="Role:">Papel:</strong>
                       <span ${p.roleEn ? `data-i18n-pt="${p.role}" data-i18n-en="${p.roleEn}"` : ''}>${p.role}</span>
                   </div>` : '';
 
-                const actionHtml = p.url ? `
+            const actionHtml = p.url ? `
                   <div class="webdev-card-actions">
                       <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn-primary webdev-action-btn">
                           <span data-i18n-pt="Ver Projeto" data-i18n-en="View Project">Ver Projeto</span>
@@ -1060,10 +1062,10 @@ gsap.registerPlugin(ScrollTrigger);
                       </a>
                   </div>` : '';
 
-                const laptopImg = p.laptopImg || 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop';
-                const phoneImg = p.phoneImg || 'https://images.unsplash.com/photo-1601598851547-4302969d0614?q=80&w=1964&auto=format&fit=crop';
+            const laptopImg = p.laptopImg || 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop';
+            const phoneImg = p.phoneImg || 'https://images.unsplash.com/photo-1601598851547-4302969d0614?q=80&w=1964&auto=format&fit=crop';
 
-                dynamicHTML += `
+            dynamicHTML += `
                 <div class="webdev-project-card dyn-stagger">
                     <div class="webdev-card-content">
                         <div class="webdev-card-meta">
@@ -1085,11 +1087,11 @@ gsap.registerPlugin(ScrollTrigger);
                     </div>
                 </div>
                 `;
-            });
-            const dynamicContainer = doc.getElementById('dynamic-projects-container');
-            if (dynamicContainer) {
-                dynamicContainer.innerHTML = dynamicHTML;
-            }
+          });
+          const dynamicContainer = doc.getElementById('dynamic-projects-container');
+          if (dynamicContainer) {
+            dynamicContainer.innerHTML = dynamicHTML;
+          }
         }
 
         // 1.1 Injetar Projetos 3D Dinâmicos - APENAS PUBLICADOS
@@ -1097,15 +1099,15 @@ gsap.registerPlugin(ScrollTrigger);
         const public3DProjects = custom3DProjects.filter((p: any) => p.published !== false);
 
         if (public3DProjects.length > 0) {
-            let dynamic3DHTML = '';
-            public3DProjects.forEach((p: any) => {
-                const photoUrl = p.photo || '/3d-raquel-ribeiro.jpg';
-                const materialsHtml = p.materials ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Materiais" data-i18n-en="Materials">Materiais</span><span class="fabdig-spec-val">${p.materials}</span></li>` : '';
-                const techHtml = p.tech ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Tecnologias" data-i18n-en="Technologies">Tecnologias</span><span class="fabdig-spec-val"><span class="fabdig-tech-tag">${p.tech}</span></span></li>` : '';
-                const roleHtml = p.role ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Participação" data-i18n-en="Role">Participação</span><span class="fabdig-spec-val">${p.role}</span></li>` : '';
-                const authHtml = p.authorship ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Autoria 3D" data-i18n-en="3D Authorship">Autoria 3D</span><span class="fabdig-spec-val">${p.authorship}</span></li>` : '';
+          let dynamic3DHTML = '';
+          public3DProjects.forEach((p: any) => {
+            const photoUrl = p.photo || '/3d-raquel-ribeiro.jpg';
+            const materialsHtml = p.materials ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Materiais" data-i18n-en="Materials">Materiais</span><span class="fabdig-spec-val">${p.materials}</span></li>` : '';
+            const techHtml = p.tech ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Tecnologias" data-i18n-en="Technologies">Tecnologias</span><span class="fabdig-spec-val"><span class="fabdig-tech-tag">${p.tech}</span></span></li>` : '';
+            const roleHtml = p.role ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Participação" data-i18n-en="Role">Participação</span><span class="fabdig-spec-val">${p.role}</span></li>` : '';
+            const authHtml = p.authorship ? `<li class="fabdig-spec-row"><span class="fabdig-spec-label" data-i18n-pt="Autoria 3D" data-i18n-en="3D Authorship">Autoria 3D</span><span class="fabdig-spec-val">${p.authorship}</span></li>` : '';
 
-                dynamic3DHTML += `
+            dynamic3DHTML += `
                     <div class="fabdig-project-card">
                         <div class="fabdig-photo-wrap" tabindex="0" role="button" aria-label="Ampliar fotografia do projeto ${p.title}">
                             <img src="${photoUrl}" alt="${p.title}" class="fabdig-photo editable-image" id="dyn-3d-${p.id}" />
@@ -1127,39 +1129,39 @@ gsap.registerPlugin(ScrollTrigger);
                         </div>
                     </div>
                 `;
-            });
-            const dynamic3DContainer = doc.getElementById('dynamic-3d-projects-container');
-            if (dynamic3DContainer) {
-                dynamic3DContainer.innerHTML = dynamic3DHTML;
-            }
+          });
+          const dynamic3DContainer = doc.getElementById('dynamic-3d-projects-container');
+          if (dynamic3DContainer) {
+            dynamic3DContainer.innerHTML = dynamic3DHTML;
+          }
 
-            // 1.2 Injetar Configurações de Experiência Profissional
-            const expData = JSON.parse(localStorage.getItem('custom_experience') || '{}');
-            if (expData.fablabRole) {
-                const rEl = doc.getElementById('fablab-role');
-                if (rEl) rEl.textContent = expData.fablabRole;
+          // 1.2 Injetar Configurações de Experiência Profissional
+          const expData = JSON.parse(localStorage.getItem('custom_experience') || '{}');
+          if (expData.fablabRole) {
+            const rEl = doc.getElementById('fablab-role');
+            if (rEl) rEl.textContent = expData.fablabRole;
+          }
+          if (expData.fablabDate) {
+            const dEl = doc.getElementById('fablab-date');
+            const dTxt = doc.getElementById('fablab-date-text');
+            if (dEl && dTxt) {
+              dTxt.textContent = expData.fablabDate;
+              dEl.style.display = 'flex';
             }
-            if (expData.fablabDate) {
-                const dEl = doc.getElementById('fablab-date');
-                const dTxt = doc.getElementById('fablab-date-text');
-                if (dEl && dTxt) {
-                    dTxt.textContent = expData.fablabDate;
-                    dEl.style.display = 'flex';
-                }
+          }
+          if (expData.sagaDate) {
+            const sEl = doc.getElementById('sagafuture-date');
+            const sTxt = doc.getElementById('sagafuture-date-text');
+            if (sEl && sTxt) {
+              sTxt.textContent = expData.sagaDate;
+              sEl.style.display = 'flex';
             }
-            if (expData.sagaDate) {
-                const sEl = doc.getElementById('sagafuture-date');
-                const sTxt = doc.getElementById('sagafuture-date-text');
-                if (sEl && sTxt) {
-                    sTxt.textContent = expData.sagaDate;
-                    sEl.style.display = 'flex';
-                }
-            }
+          }
 
-            const savedWorkshops = JSON.parse(localStorage.getItem('custom_workshops') || '[]');
-            const wsDyn = doc.getElementById('dynamic-workshops-container');
-            if (wsDyn && savedWorkshops.length > 0) {
-                wsDyn.innerHTML = savedWorkshops.map((w: any) => `
+          const savedWorkshops = JSON.parse(localStorage.getItem('custom_workshops') || '[]');
+          const wsDyn = doc.getElementById('dynamic-workshops-container');
+          if (wsDyn && savedWorkshops.length > 0) {
+            wsDyn.innerHTML = savedWorkshops.map((w: any) => `
                     <div class="workshop-card" style="margin-top: 2rem;">
                         ${w.photo ? `
                         <div class="workshop-media">
@@ -1183,15 +1185,15 @@ gsap.registerPlugin(ScrollTrigger);
                         </div>
                     </div>
                 `).join('');
-            }
-            // Formação & Certificações (Etapa 8 - Oculta se não houver dados)
-            const savedEducation = JSON.parse(localStorage.getItem('custom_education') || '[]');
-            const formacaoSub = doc.getElementById('formacao-subsection');
-            const formacaoGrid = doc.getElementById('formacao-grid-container');
-            if (formacaoSub && formacaoGrid) {
-                if (savedEducation.length > 0) {
-                    formacaoSub.style.display = 'block';
-                    formacaoGrid.innerHTML = savedEducation.map((ed: any) => `
+          }
+          // Formação & Certificações (Etapa 8 - Oculta se não houver dados)
+          const savedEducation = JSON.parse(localStorage.getItem('custom_education') || '[]');
+          const formacaoSub = doc.getElementById('formacao-subsection');
+          const formacaoGrid = doc.getElementById('formacao-grid-container');
+          if (formacaoSub && formacaoGrid) {
+            if (savedEducation.length > 0) {
+              formacaoSub.style.display = 'block';
+              formacaoGrid.innerHTML = savedEducation.map((ed: any) => `
                       <div class="formacao-card">
                           <div style="font-size: 0.75rem; font-weight: 700; color: #9333ea; text-transform: uppercase; margin-bottom: 0.35rem;">${ed.type || 'Certificação'} • ${ed.date || ''}</div>
                           <h4 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin: 0 0 0.35rem 0;">${ed.title}</h4>
@@ -1199,39 +1201,39 @@ gsap.registerPlugin(ScrollTrigger);
                           ${ed.link ? `<a href="${ed.link}" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: #9333ea; font-weight: 600; text-decoration: none;">Ver credencial / certificado →</a>` : ''}
                       </div>
                     `).join('');
-                } else {
-                    formacaoSub.style.display = 'none';
-                }
+            } else {
+              formacaoSub.style.display = 'none';
             }
+          }
         }
 
         // 2. Injetar Links
         const savedLinks = JSON.parse(localStorage.getItem('savedLinks') || '{}');
         Object.keys(savedLinks).forEach(id => {
-            const el = doc.getElementById(id);
-            if (el) {
-                if (savedLinks[id].text) el.innerText = savedLinks[id].text;
-                if (savedLinks[id].href) el.setAttribute('href', savedLinks[id].href);
-            }
+          const el = doc.getElementById(id);
+          if (el) {
+            if (savedLinks[id].text) el.innerText = savedLinks[id].text;
+            if (savedLinks[id].href) el.setAttribute('href', savedLinks[id].href);
+          }
         });
 
         // 3. Injetar Imagens
         const editableImages = doc.querySelectorAll('.avatar, .phone-mockup, .phone-mockup-small, .laptop-mockup, .footer-photo, .floating-graphic, .phone-mockup-large, .phone-mockup-comp, .editable-image');
-        
+
         editableImages.forEach((el) => {
-            let elId = el.getAttribute('data-img-id') || el.getAttribute('id');
-            const savedImg = localStorage.getItem(`img_${elId}`);
-            if (savedImg) {
-                if (el.tagName.toLowerCase() === 'img') {
-                    el.setAttribute('src', savedImg);
-                } else {
-                    (el as HTMLElement).style.backgroundImage = `url('${savedImg}')`;
-                }
+          let elId = el.getAttribute('data-img-id') || el.getAttribute('id');
+          const savedImg = localStorage.getItem(`img_${elId}`);
+          if (savedImg) {
+            if (el.tagName.toLowerCase() === 'img') {
+              el.setAttribute('src', savedImg);
+            } else {
+              (el as HTMLElement).style.backgroundImage = `url('${savedImg}')`;
             }
+          }
         });
 
         const finalHTML = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
-        
+
         const blob = new Blob([finalHTML], { type: 'text/html' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1251,11 +1253,11 @@ gsap.registerPlugin(ScrollTrigger);
       }
     });
   }
-  
+
   // --- ScrollSpy: highlight active links com precisão determinística ---
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('.desktop-nav a[href^="#"], .fullscreen-menu a[href^="#"]');
   const trackedSections = Array.from(document.querySelectorAll<HTMLElement>('header[id], section[id], footer[id]'));
-  
+
   if (trackedSections.length > 0 && navLinks.length > 0) {
     let ticking = false;
 
@@ -1263,7 +1265,7 @@ gsap.registerPlugin(ScrollTrigger);
       const scrollY = window.pageYOffset || document.documentElement.scrollTop;
       const windowBottom = scrollY + window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
-      
+
       let currentActiveId = '';
 
       if (windowBottom >= docHeight - 60) {
